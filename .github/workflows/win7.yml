@@ -33,7 +33,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p logs
-          version="v$(grep -m1 -oP '^## \[\K[0-9]+\.[0-9]+\.[0-9]+' CHANGELOG.md)-win7"
+          version="v$(sed -n 's/^## \[\([0-9]*\.[0-9]*\.[0-9]*\)\].*/\1/p' CHANGELOG.md | head -n 1)-win7"
           dotnet --info > logs/dotnet-info.log 2>&1
           sed -i '/Scanner/d' ErsatzTV/ErsatzTV.csproj
           dotnet restore -r "$RID" 2>&1 | tee logs/dotnet-restore.log
@@ -88,7 +88,7 @@ jobs:
         run: |
           mkdir -p logs
           tar xf dotnet-app.tar && rm dotnet-app.tar
-          echo "VERSION=v$(grep -m1 -oP '^## \[\K[0-9]+\.[0-9]+\.[0-9]+' CHANGELOG.md)" >> "$GITHUB_ENV"
+          echo "VERSION=v$(sed -n 's/^## \[\([0-9]*\.[0-9]*\.[0-9]*\)\].*/\1/p' CHANGELOG.md | head -n 1)" >> "$GITHUB_ENV"
           pip install pefile > logs/pip.log 2>&1
 
       - name: Download ffmpeg, launcher and next
