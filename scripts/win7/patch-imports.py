@@ -6,7 +6,7 @@ name of the imported DLL (kernel32.dll, api-ms-win-core-synch-l1-2-0.dll,
 bcryptprimitives.dll or ws2_32.dll) is overwritten in place with "w7shim.dll". The script then
 writes w7shim.def, which exports the shim's own implementations of those
 functions and forwards every other name those binaries import from the renamed
-DLLs back to Windows, and builds w7shim.dll into <folder> with MSVC.
+DLLs back to Windows, and builds w7shim.dll into <folder> with zig (pip install ziglang).
 
 usage: patch-imports.py <analysis.json from check-imports.py> <folder>
 """
@@ -25,14 +25,6 @@ IMPLEMENTED = {"WaitOnAddress", "WakeByAddressSingle", "WakeByAddressAll",
 FORWARD_TO = {"kernel32.dll": "kernel32", "api-ms-win-core-synch-l1-2-0.dll": "kernel32",
               "bcryptprimitives.dll": "bcryptprimitives", "ws2_32.dll": "ws2_32"}
 HERE = os.path.dirname(os.path.abspath(__file__))
-
-
-def find_vcvars():
-    vswhere = os.path.expandvars(r"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe")
-    path = subprocess.check_output([vswhere, "-latest", "-products", "*", "-requires",
-                                    "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
-                                    "-property", "installationPath"], text=True).strip()
-    return os.path.join(path, r"VC\Auxiliary\Build\vcvars64.bat")
 
 
 def main():
@@ -100,7 +92,7 @@ def main():
         print("nothing to patch")
         return
 
-    work = os.path.join(folder, "..", "w7shim-build")
+    work = os.path.abspath(os.path.join(folder, "..", "w7shim-build"))
     os.makedirs(work, exist_ok=True)
     with open(os.path.join(work, "w7shim.def"), "w") as f:
         f.write("LIBRARY w7shim\nEXPORTS\n")
@@ -110,20 +102,27 @@ def main():
     if os.environ.get("W7SHIM_NO_BUILD"):
         print(f"patched {len(patched)}: {', '.join(sorted(patched))}; def in {work}")
         return
-    src = os.path.join(HERE, "shim", "w7shim.c")
-    out = os.path.abspath(os.path.join(folder, SHIM))
-    cmd = (f'call "{find_vcvars()}" >nul && cl /nologo /O2 /GS- /W3 /LD "{src}" '
-           f'/link /NODEFAULTLIB /ENTRY:DllMain /SUBSYSTEM:WINDOWS,6.01 /DEF:w7shim.def '
-           f'kernel32.lib /OUT:"{out}"')
     # forwarders must name functions Windows 7 has; the loader crashes on a missing one
     bad = sorted(n for n, t in exports.items() if t is not None and n in win8plus)
     if bad:
         print("would forward to functions Windows 7 lacks: " + ", ".join(bad))
         sys.exit(1)
-    r = subprocess.run(cmd, shell=True, cwd=work, capture_output=True, text=True)
-    print(r.stdout + r.stderr)
-    if r.returncode != 0:
-        sys.exit(r.returncode)
+    # built with zig's clang + lld (pip package ziglang): MSVC's linker rejects some forwarders
+    # in the .def (WSASocketW=ws2_32.WSASocketW -> LNK2001), lld writes them all
+    src = os.path.join(HERE, "shim", "w7shim.c")
+    out = os.path.abspath(os.path.join(folder, SHIM))
+    zig = [sys.executable, "-m", "ziglang", "cc", "-target", "x86_64-windows-gnu"]
+    obj = os.path.join(work, "w7shim.o")
+    for cmd in (zig + ["-O2", "-Wall", "-Wno-macro-redefined", "-c", "-o", obj, src],
+                zig + ["-shared", "-nostdlib", "-o", out, obj, os.path.join(work, "w7shim.def"),
+                       "-lkernel32", "-Wl,--entry=DllMain"]):
+        r = subprocess.run(cmd, cwd=work, capture_output=True, text=True)
+        print(r.stdout + r.stderr, end="")
+        if r.returncode != 0:
+            sys.exit(r.returncode)
+    for leftover in ("w7shim.lib", "w7shim.pdb"):
+        if os.path.exists(os.path.join(folder, leftover)):
+            os.remove(os.path.join(folder, leftover))
     print(f"patched {len(patched)} binaries to use {SHIM}: {', '.join(sorted(patched))}")
     print(f"{SHIM} exports {len(exports)} names, implements "
           f"{', '.join(sorted(n for n, t in exports.items() if t is None))}")

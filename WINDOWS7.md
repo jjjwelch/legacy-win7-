@@ -27,7 +27,7 @@ The build redirects those imports to `w7shim.dll` ([source](scripts/win7/shim/w7
 2. Downloads the same pinned ffmpeg, `ersatztv-channel` and tray launcher builds the upstream Windows package uses.
 3. [`assemble.sh`](scripts/win7/assemble.sh) puts the package together, then
    - [`check-imports.py`](scripts/win7/check-imports.py) lists every function each `.exe`/`.dll` imports and asks the Windows SDK headers, compiled with `_WIN32_WINNT=0x0601`, which of them do not exist on Windows 7;
-   - [`patch-imports.py`](scripts/win7/patch-imports.py) redirects those imports and builds `w7shim.dll` with MSVC;
+   - [`patch-imports.py`](scripts/win7/patch-imports.py) redirects those imports and builds `w7shim.dll` with zig (clang + lld; MSVC's linker rejects some of its forwarders);
    - the check runs again and fails the build if any load-time import still needs Windows 8 or later.
 4. Smoke-tests the package on the Windows Server runner twice, the second time with `W7SHIM_FORCE_FALLBACK=1`, which makes the shim use its Windows 7 code: ffmpeg encodes a test clip with 8 threads, ffprobe reads it back, `ersatztv-channel.exe` and the launcher start, and ErsatzTV starts and answers `/api/version`.
 5. Packs the folder as a `.7z` and uploads it to the release `win7-v<ErsatzTV version>` (for example `win7-v26.15.0`), creating it if needed. After a new upstream version is synced into `main`, its release appears by itself; another push with the same version rebuilds that release in place.

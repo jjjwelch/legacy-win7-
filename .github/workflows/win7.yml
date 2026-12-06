@@ -92,7 +92,7 @@ jobs:
           mkdir -p logs
           tar xf dotnet-app.tar && rm dotnet-app.tar
           echo "VERSION=v$(sed -n 's/^## \[\([0-9]*\.[0-9]*\.[0-9]*\)\].*/\1/p' CHANGELOG.md | head -n 1)" >> "$GITHUB_ENV"
-          pip install pefile > logs/pip.log 2>&1
+          pip install pefile ziglang==0.17.1 > logs/pip.log 2>&1
 
       - name: Download ffmpeg, launcher and next
         env:
