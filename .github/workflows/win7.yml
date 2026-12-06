@@ -15,46 +15,81 @@ env:
   RID: win-x64
   DOTNET_CLI_TELEMETRY_OPTOUT: '1'
 jobs:
-  build:
-    name: Build for Windows 7
+  dotnet:
+    name: Build dotnet (win-x64)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the sources
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup dotnet
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build dotnet projects
+        run: |
+          set -o pipefail
+          mkdir -p logs
+          version="$(git describe --tags --always)-win7"
+          dotnet --info > logs/dotnet-info.log 2>&1
+          sed -i '/Scanner/d' ErsatzTV/ErsatzTV.csproj
+          dotnet restore -r "$RID" 2>&1 | tee logs/dotnet-restore.log
+          for proj in ErsatzTV.Scanner/ErsatzTV.Scanner.csproj ErsatzTV/ErsatzTV.csproj; do
+            dotnet publish "$proj" --framework net10.0 --runtime "$RID" -c Release -o out/app \
+              -p:RestoreEnablePackagePruning=true -p:InformationalVersion="$version" \
+              -p:PublishSingleFile=false -p:DebugType=Embedded --self-contained true 2>&1 | tee -a logs/dotnet-publish.log
+          done
+          rm -rf out/app/Resources
+          tar cf dotnet-app.tar out/app
+
+      - name: Upload app
+        uses: actions/upload-artifact@v7
+        with:
+          name: dotnet-app
+          path: dotnet-app.tar
+          retention-days: 3
+
+      - name: Report logs
+        if: failure()
+        run: |
+          for f in logs/*.log; do
+            [ -f "$f" ] || continue
+            body="$(tail -c 4000 "$f" | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"
+            echo "::warning title=$f::$body"
+          done
+
+  package:
+    name: Check and package for Windows 7
     runs-on: windows-2022
+    needs: dotnet
     defaults:
       run:
         shell: bash
     steps:
       - name: Get the sources
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - name: Setup dotnet
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '10.0.x'
-
       - name: Setup python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
+      - name: Download app
+        uses: actions/download-artifact@v8
+        with:
+          name: dotnet-app
+
       - name: Prepare
         run: |
-          set -x
-          mkdir -p logs out
+          mkdir -p logs
+          tar xf dotnet-app.tar && rm dotnet-app.tar
           echo "VERSION=$(git describe --tags --always)-win7" >> "$GITHUB_ENV"
           pip install pefile > logs/pip.log 2>&1
-
-      - name: Build dotnet projects
-        run: |
-          set -o pipefail
-          sed -i '/Scanner/d' ErsatzTV/ErsatzTV.csproj
-          for proj in ErsatzTV.Scanner/ErsatzTV.Scanner.csproj ErsatzTV/ErsatzTV.csproj; do
-            dotnet publish "$proj" --framework net10.0 --runtime "$RID" -c Release -o out/app \
-              -p:RestoreEnablePackagePruning=true -p:InformationalVersion="$VERSION" \
-              -p:PublishSingleFile=false -p:DebugType=Embedded --self-contained true 2>&1 | tee -a logs/dotnet-publish.log
-          done
-          git checkout ErsatzTV/ErsatzTV.csproj
-          rm -rf out/app/Resources
 
       - name: Download ffmpeg, launcher and next
         env:
