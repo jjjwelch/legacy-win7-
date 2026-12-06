@@ -138,6 +138,7 @@ jobs:
               case "$code" in -1073741515|-1073741511|-1073741502|-1073741701) exit 1 ;; esac
             done
             port=$((8409 + ${fallback:-0} * 10))
+            { echo "-- before start:"; tasklist | grep -i ersatz; netstat -ano | grep LISTENING | grep ":84[0-9][0-9] "; } >> $t 2>&1 || true
             ETV_UI_PORT=$port ETV_STREAMING_PORT=$((port + 1)) ./ErsatzTV.exe > ../logs/smoke-etv$fallback.log 2>&1 &
             ok=""
             for i in $(seq 1 90); do
@@ -146,13 +147,14 @@ jobs:
               if [ -n "$body" ]; then ok="ErsatzTV on :$port answered /api/version with '$body' after $((i*2))s"; break; fi
             done
             code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 http://localhost:$port/ || true)
+            { echo "-- after:"; tasklist | grep -i ersatz; netstat -ano | grep LISTENING | grep ":84[0-9][0-9] ";
+              curl -sv --max-time 10 http://localhost:$port/api/version 2>&1 | tail -n 15; } >> $t 2>&1 || true
             ok="$ok; / answered $code"
             taskkill //F //IM ErsatzTV.exe > /dev/null 2>&1 || true
             sleep 3
             echo "${ok}" >> $t
-            case "$ok" in ErsatzTV*) ;; *) exit 1 ;; esac
+            case "$ok" in ErsatzTV*) ;; *) cat $t; exit 1 ;; esac
           done
-          cp -r "$LOCALAPPDATA/ersatztv/logs" ../logs/etv-logs 2>/dev/null || true
           cat $t
 
       - name: Package
@@ -183,6 +185,10 @@ jobs:
             gh release create "$tag" --prerelease --title "$title" \
               --notes-file scripts/win7/RELEASE-NOTES.md --target "$GITHUB_SHA"
           gh release upload "$tag" "$RELEASE_NAME.7z" "$RELEASE_NAME.7z.sha256" logs/win7-imports.md --clobber
+
+      - name: Collect ErsatzTV logs
+        if: always()
+        run: cp -r "$LOCALAPPDATA/ersatztv/logs" logs/etv-logs || true
 
       # log tails as annotations and the full logs on a branch, so they can be read without the Actions UI
       - name: Report logs
