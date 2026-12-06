@@ -143,12 +143,13 @@ jobs:
             ok=""
             for i in $(seq 1 90); do
               sleep 2
-              body=$(curl -s --max-time 5 http://localhost:$port/api/version || true)
-              if [ -n "$body" ]; then ok="ErsatzTV on :$port answered /api/version with '$body' after $((i*2))s"; break; fi
+              # the API needs a key, so 401 also shows the app is up
+              api=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 http://localhost:$port/api/version || true)
+              if [ "$api" = "200" ] || [ "$api" = "401" ]; then ok="ErsatzTV on :$port answered /api/version ($api) after $((i*2))s"; break; fi
             done
             code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 http://localhost:$port/ || true)
             { echo "-- after:"; tasklist | grep -i ersatz; netstat -ano | grep LISTENING | grep ":84[0-9][0-9] ";
-              curl -sv --max-time 10 http://localhost:$port/api/version 2>&1 | tail -n 15; } >> $t 2>&1 || true
+              curl -s --max-time 30 http://localhost:$port/ | grep -o "<title>[^<]*</title>"; } >> $t 2>&1 || true
             ok="$ok; / answered $code"
             taskkill //F //IM ErsatzTV.exe > /dev/null 2>&1 || true
             sleep 3
