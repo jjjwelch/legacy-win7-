@@ -3,7 +3,6 @@ on:
   push:
     branches:
       - main
-      - win7
     paths-ignore:
       - CHANGELOG.md
       - '*.md'
@@ -169,21 +168,26 @@ jobs:
           name: ${{ env.RELEASE_NAME }}
           path: ${{ env.RELEASE_NAME }}.7z
 
+      # main: one release per upstream version (win7-v26.15.0), rebuilt in place when main changes;
+      # win7-v* tags: that tag; any other branch: the rolling win7-latest prerelease
       - name: Publish to release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          flags=(--latest)
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then
             tag="$GITHUB_REF_NAME"
-            title="ErsatzTV Legacy ${VERSION} for Windows 7"
+          elif [[ "$GITHUB_REF_NAME" == main ]]; then
+            tag="win7-${VERSION}"
+            gh release delete "$tag" --cleanup-tag --yes > /dev/null 2>&1 || true
+            gh release delete win7-latest --cleanup-tag --yes > /dev/null 2>&1 || true
           else
-            # rolling build of the newest commit on the branch
             tag="win7-latest"
-            title="ErsatzTV Legacy for Windows 7 (latest build of ${GITHUB_REF_NAME})"
+            flags=(--prerelease)
             gh release delete "$tag" --cleanup-tag --yes > /dev/null 2>&1 || true
           fi
           gh release view "$tag" > /dev/null 2>&1 ||
-            gh release create "$tag" --prerelease --title "$title" \
+            gh release create "$tag" "${flags[@]}" --title "ErsatzTV Legacy ${VERSION} for Windows 7" \
               --notes-file scripts/win7/RELEASE-NOTES.md --target "$GITHUB_SHA"
           gh release upload "$tag" "$RELEASE_NAME.7z" "$RELEASE_NAME.7z.sha256" logs/win7-imports.md --clobber
 

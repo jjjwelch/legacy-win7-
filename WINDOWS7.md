@@ -21,7 +21,7 @@ The build redirects those imports to `w7shim.dll` ([source](scripts/win7/shim/w7
 
 ## How it is built and checked
 
-[`.github/workflows/win7.yml`](.github/workflows/win7.yml) runs on every push to `main` or `win7` and on `win7-v*` tags:
+[`.github/workflows/win7.yml`](.github/workflows/win7.yml) runs on every push to `main` and on `win7-v*` tags:
 
 1. Publishes `ErsatzTV` and `ErsatzTV.Scanner` self-contained for `win-x64` (on Linux, like the upstream build).
 2. Downloads the same pinned ffmpeg, `ersatztv-channel` and tray launcher builds the upstream Windows package uses.
@@ -30,9 +30,7 @@ The build redirects those imports to `w7shim.dll` ([source](scripts/win7/shim/w7
    - [`patch-imports.py`](scripts/win7/patch-imports.py) redirects those imports and builds `w7shim.dll` with MSVC;
    - the check runs again and fails the build if any load-time import still needs Windows 8 or later.
 4. Smoke-tests the package on the Windows Server runner twice, the second time with `W7SHIM_FORCE_FALLBACK=1`, which makes the shim use its Windows 7 code: ffmpeg encodes a test clip with 8 threads, ffprobe reads it back, `ersatztv-channel.exe` and the launcher start, and ErsatzTV starts and answers `/api/version`.
-5. Packs the folder as a `.7z` and uploads it to a release: `win7-latest` for branch builds, or the pushed `win7-v*` tag.
-
-To make a release after updating from upstream: push to `main`, then `git tag win7-v<version> && git push origin win7-v<version>`.
+5. Packs the folder as a `.7z` and uploads it to the release `win7-v<ErsatzTV version>` (for example `win7-v26.15.0`), creating it if needed. After a new upstream version is synced into `main`, its release appears by itself; another push with the same version rebuilds that release in place.
 
 Build logs are pushed to the `win7-ci-logs` branch.
 
