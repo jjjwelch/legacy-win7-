@@ -2,8 +2,8 @@
  * w7shim.dll - Windows 8+ functions for Windows 7, for binaries that import them.
  *
  * patch-imports.py renames a binary's import of kernel32.dll,
- * api-ms-win-core-synch-l1-2-0.dll or bcryptprimitives.dll to w7shim.dll when the
- * binary needs a function Windows 7 lacks. Every other function of those DLLs
+ * api-ms-win-core-synch-l1-2-0.dll, bcryptprimitives.dll or ws2_32.dll to
+ * w7shim.dll when the binary needs a function Windows 7 lacks. Every other function of those DLLs
  * is a forwarder in the generated w7shim.def, so it still comes from Windows.
  *
  * Each function below uses the real Windows function when it exists (Windows 8
@@ -19,6 +19,11 @@ typedef VOID(WINAPI *PFN_WakeByAddress)(PVOID);
 typedef VOID(WINAPI *PFN_GetSystemTimePrecise)(LPFILETIME);
 typedef BOOL(WINAPI *PFN_ProcessPrng)(PBYTE, SIZE_T);
 typedef BOOLEAN(WINAPI *PFN_RtlGenRandom)(PVOID, ULONG);
+typedef HRESULT(WINAPI *PFN_SetThreadDescription)(HANDLE, PCWSTR);
+typedef HRESULT(WINAPI *PFN_GetThreadDescription)(HANDLE, PWSTR *);
+typedef int(WINAPI *PFN_GetHostNameW)(PWSTR, int);
+typedef int(WINAPI *PFN_gethostname)(char *, int);
+typedef void(WINAPI *PFN_WSASetLastError)(int);
 
 static PFN_WaitOnAddress real_WaitOnAddress;
 static PFN_WakeByAddress real_WakeByAddressSingle;
@@ -26,6 +31,11 @@ static PFN_WakeByAddress real_WakeByAddressAll;
 static PFN_GetSystemTimePrecise real_GetSystemTimePreciseAsFileTime;
 static PFN_ProcessPrng real_ProcessPrng;
 static PFN_RtlGenRandom fallback_RtlGenRandom;
+static PFN_SetThreadDescription real_SetThreadDescription;
+static PFN_GetThreadDescription real_GetThreadDescription;
+static PFN_GetHostNameW real_GetHostNameW;
+static PFN_gethostname fallback_gethostname;
+static PFN_WSASetLastError fallback_WSASetLastError;
 
 static INIT_ONCE g_init = INIT_ONCE_STATIC_INIT;
 
@@ -63,12 +73,20 @@ static BOOL CALLBACK init_once(PINIT_ONCE once, PVOID param, PVOID *ctx)
         InitializeConditionVariable(&g_buckets[i].cv);
     }
 
-    /* lets CI exercise the Windows 7 code paths on a newer Windows */
-    if (GetEnvironmentVariableW(L"W7SHIM_FORCE_FALLBACK", NULL, 0) > 0) {
+    /* fallbacks first; W7SHIM_FORCE_FALLBACK lets CI run the Windows 7 code paths on a newer Windows */
+    {
         HMODULE advapi = LoadLibraryExW(L"advapi32.dll", NULL, 0);
+        HMODULE ws2 = LoadLibraryExW(L"ws2_32.dll", NULL, 0);
         if (advapi)
             fallback_RtlGenRandom = (PFN_RtlGenRandom)GetProcAddress(advapi, "SystemFunction036");
-        return TRUE;
+        if (ws2) {
+            fallback_gethostname = (PFN_gethostname)GetProcAddress(ws2, "gethostname");
+            fallback_WSASetLastError = (PFN_WSASetLastError)GetProcAddress(ws2, "WSASetLastError");
+        }
+        if (GetEnvironmentVariableW(L"W7SHIM_FORCE_FALLBACK", NULL, 0) > 0)
+            return TRUE;
+        if (ws2)
+            real_GetHostNameW = (PFN_GetHostNameW)GetProcAddress(ws2, "GetHostNameW");
     }
 
     if (kernelbase) {
@@ -81,18 +99,16 @@ static BOOL CALLBACK init_once(PINIT_ONCE once, PVOID param, PVOID *ctx)
         real_WakeByAddressSingle = NULL;
         real_WakeByAddressAll = NULL;
     }
-    if (kernel32)
+    if (kernel32) {
         real_GetSystemTimePreciseAsFileTime =
             (PFN_GetSystemTimePrecise)GetProcAddress(kernel32, "GetSystemTimePreciseAsFileTime");
+        real_SetThreadDescription = (PFN_SetThreadDescription)GetProcAddress(kernel32, "SetThreadDescription");
+        real_GetThreadDescription = (PFN_GetThreadDescription)GetProcAddress(kernel32, "GetThreadDescription");
+    }
 
     prims = LoadLibraryExW(L"bcryptprimitives.dll", NULL, 0);
     if (prims)
         real_ProcessPrng = (PFN_ProcessPrng)GetProcAddress(prims, "ProcessPrng");
-    if (!real_ProcessPrng) {
-        HMODULE advapi = LoadLibraryExW(L"advapi32.dll", NULL, 0);
-        if (advapi)
-            fallback_RtlGenRandom = (PFN_RtlGenRandom)GetProcAddress(advapi, "SystemFunction036");
-    }
     return TRUE;
 }
 
@@ -186,6 +202,49 @@ BOOL WINAPI shim_ProcessPrng(PBYTE data, SIZE_T size)
         size -= chunk;
     }
     return TRUE;
+}
+
+/* thread names only show up in debuggers and profilers; Windows 7 has none */
+HRESULT WINAPI shim_SetThreadDescription(HANDLE thread, PCWSTR description)
+{
+    init();
+    if (real_SetThreadDescription)
+        return real_SetThreadDescription(thread, description);
+    return S_OK;
+}
+
+HRESULT WINAPI shim_GetThreadDescription(HANDLE thread, PWSTR *description)
+{
+    init();
+    if (real_GetThreadDescription)
+        return real_GetThreadDescription(thread, description);
+    /* an empty name, freed by the caller with LocalFree like the real one */
+    *description = (PWSTR)LocalAlloc(LPTR, sizeof(WCHAR));
+    return *description ? S_OK : E_OUTOFMEMORY;
+}
+
+/* GetHostNameW (Windows 8) from gethostname: the same name, converted from the ANSI code page */
+int WINAPI shim_GetHostNameW(PWSTR name, int namelen)
+{
+    char narrow[256];
+    int n;
+    init();
+    if (real_GetHostNameW)
+        return real_GetHostNameW(name, namelen);
+    if (!fallback_gethostname || !fallback_WSASetLastError)
+        return -1;
+    if (!name) {
+        fallback_WSASetLastError(10014); /* WSAEFAULT */
+        return -1;
+    }
+    if (fallback_gethostname(narrow, (int)sizeof narrow) != 0)
+        return -1; /* gethostname set the error */
+    n = MultiByteToWideChar(CP_ACP, 0, narrow, -1, name, namelen);
+    if (n == 0) {
+        fallback_WSASetLastError(10014); /* WSAEFAULT: buffer too small */
+        return -1;
+    }
+    return 0;
 }
 
 BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID reserved)

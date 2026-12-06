@@ -11,7 +11,7 @@ What is different from the normal Windows build
 * ffmpeg.exe, ffprobe.exe, ErsatzTV-Windows.exe, ersatztv-channel.exe and
   libSkiaSharp.dll use a few functions that only exist in Windows 8 and later
   (WaitOnAddress, WakeByAddressSingle/All, GetSystemTimePreciseAsFileTime,
-  ProcessPrng). Their imports were pointed at w7shim.dll, a small DLL that calls
+  ProcessPrng, SetThreadDescription, GetHostNameW). Their imports were pointed at w7shim.dll, a small DLL that calls
   the real Windows function when it exists and a Windows 7 replacement when it
   does not. Keep w7shim.dll next to the other files.
 * The Visual C++ runtime (vcruntime140.dll, vcruntime140_1.dll) is included in

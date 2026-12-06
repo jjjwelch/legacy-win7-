@@ -49,8 +49,39 @@ WIN7_APISET = re.compile(r"^api-ms-win-(crt-[a-z]+-l1-1-0|core-[a-z0-9-]+-l1-1-0
                          r"security-lsalookup-l1-1-0|security-sddl-l1-1-0|service-[a-z-]+-l1-1-0)\.dll$")
 # Functions added by updates the README makes a prerequisite (KB2533623).
 # Windows 8+ functions the SDK headers don't guard (or don't declare)
-KNOWN_WIN8PLUS = {"ProcessPrng", "WaitOnAddress", "WakeByAddressSingle", "WakeByAddressAll",
-                  "GetSystemTimePreciseAsFileTime"}
+# Windows 8+ functions the SDK headers don't guard by _WIN32_WINNT (or don't declare).
+# Keep adding to this list: a missing forwarder target crashes the Windows 7 loader.
+KNOWN_WIN8PLUS = {
+    # synchapi / time / random
+    "ProcessPrng", "WaitOnAddress", "WakeByAddressSingle", "WakeByAddressAll",
+    "GetSystemTimePreciseAsFileTime", "QueryInterruptTime", "QueryInterruptTimePrecise",
+    "QueryUnbiasedInterruptTimePrecise", "InitializeSynchronizationBarrier",
+    "EnterSynchronizationBarrier", "DeleteSynchronizationBarrier",
+    # threads / processes / memory
+    "SetThreadDescription", "GetThreadDescription", "GetCurrentThreadStackLimits",
+    "SetProcessMitigationPolicy", "GetProcessMitigationPolicy", "PrefetchVirtualMemory",
+    "DiscardVirtualMemory", "OfferVirtualMemory", "ReclaimVirtualMemory", "VirtualAlloc2",
+    "VirtualAlloc2FromApp", "MapViewOfFile3", "MapViewOfFileNuma2", "SetThreadInformation",
+    "GetThreadInformation", "SetProcessInformation", "GetProcessInformation",
+    "IsWow64Process2", "GetMachineTypeAttributes", "SetThreadSelectedCpuSets",
+    "GetSystemCpuSetInformation", "GetProcessDefaultCpuSets", "SetProcessDefaultCpuSets",
+    "GetThreadSelectedCpuSets", "CompareObjectHandles",
+    # files / paths
+    "CreateFile2", "CopyFile2", "GetOverlappedResultEx", "CreateFileMappingFromApp",
+    "MapViewOfFileFromApp", "GetTempPath2W", "GetTempPath2A", "GetFirmwareType",
+    "PathCchCombine", "PathCchCombineEx", "PathCchAppend", "PathCchCanonicalizeEx",
+    "PathCchRemoveFileSpec", "PathAllocCombine", "PathAllocCanonicalize",
+    # packages / WinRT
+    "GetCurrentPackageId", "GetCurrentPackageFullName", "GetCurrentPackageFamilyName",
+    "GetPackageFamilyName", "RoInitialize", "RoUninitialize", "RoGetActivationFactory",
+    "WindowsCreateString", "WindowsDeleteString", "WindowsGetStringRawBuffer",
+    # winsock / networking
+    "GetHostNameW", "GetAddrInfoExCancel", "GetAddrInfoExOverlappedResult",
+    # user32 / dpi
+    "SetProcessDpiAwarenessContext", "SetThreadDpiAwarenessContext", "GetDpiForWindow",
+    "GetDpiForSystem", "GetSystemMetricsForDpi", "AdjustWindowRectExForDpi",
+    "EnableNonClientDpiScaling", "GetDpiForMonitor", "SetProcessDpiAwareness",
+}
 KB_FUNCTIONS = {"AddDllDirectory", "RemoveDllDirectory", "SetDefaultDllDirectories"}
 
 HEADERS = """

@@ -10,14 +10,14 @@ The code of ErsatzTV is unchanged. .NET 10, the runtime ErsatzTV is built on, st
 
 | File | Windows 8+ functions it imports |
 | --- | --- |
-| `ffmpeg.exe`, `ffprobe.exe` | `WaitOnAddress`, `WakeByAddressSingle/All`, `GetSystemTimePreciseAsFileTime`, `ProcessPrng` |
+| `ffmpeg.exe`, `ffprobe.exe` | `WaitOnAddress`, `WakeByAddressSingle/All`, `GetSystemTimePreciseAsFileTime`, `ProcessPrng`, `SetThreadDescription` (Windows 10), `GetHostNameW` (ws2_32) |
 | `ersatztv-channel.exe` | the same |
 | `ErsatzTV-Windows.exe` (tray launcher) | `WaitOnAddress`, `WakeByAddressSingle/All` |
 | `libSkiaSharp.dll` | `WaitOnAddress`, `WakeByAddressSingle` |
 | `msquic.dll` (HTTP/3) | `InterlockedPushListSListEx`, `BCryptKeyDerivation`: removed |
 | `Microsoft.DiaSymReader.Native.amd64.dll` (stack trace line numbers) | `GetSystemTimePreciseAsFileTime`: removed |
 
-The build redirects those imports to `w7shim.dll` ([source](scripts/win7/shim/w7shim.c)): in each affected file the name of the imported DLL (`KERNEL32.dll`, `api-ms-win-core-synch-l1-2-0.dll`, `bcryptprimitives.dll`) is overwritten with `w7shim.dll`. The shim implements the five missing functions, calling the real ones on Windows 8 and later and using Windows 7 replacements otherwise (SRW lock + condition variable buckets for `WaitOnAddress`, `GetSystemTimeAsFileTime`, `RtlGenRandom`). Every other function those files import from the renamed DLLs is a forwarder back to Windows. The app is also published as a folder instead of single-file executables, and the Visual C++ runtime DLLs are included.
+The build redirects those imports to `w7shim.dll` ([source](scripts/win7/shim/w7shim.c)): in each affected file the name of the imported DLL (`KERNEL32.dll`, `api-ms-win-core-synch-l1-2-0.dll`, `bcryptprimitives.dll`, `WS2_32.dll`) is overwritten with `w7shim.dll`. The shim implements the missing functions, calling the real ones where Windows has them and using Windows 7 replacements otherwise (SRW lock + condition variable buckets for `WaitOnAddress`, `GetSystemTimeAsFileTime`, `RtlGenRandom`, `gethostname`, and no-op thread names). Every other function those files import from the renamed DLLs is a forwarder back to Windows. The app is also published as a folder instead of single-file executables, and the Visual C++ runtime DLLs are included.
 
 ## How it is built and checked
 

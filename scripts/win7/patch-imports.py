@@ -2,8 +2,8 @@
 """Point Windows 8+ imports of native binaries at w7shim.dll.
 
 For every .exe/.dll under <folder> that imports a function Windows 7 lacks, the
-name of the imported DLL (kernel32.dll, api-ms-win-core-synch-l1-2-0.dll or
-bcryptprimitives.dll) is overwritten in place with "w7shim.dll". The script then
+name of the imported DLL (kernel32.dll, api-ms-win-core-synch-l1-2-0.dll,
+bcryptprimitives.dll or ws2_32.dll) is overwritten in place with "w7shim.dll". The script then
 writes w7shim.def, which exports the shim's own implementations of those
 functions and forwards every other name those binaries import from the renamed
 DLLs back to Windows, and builds w7shim.dll into <folder> with MSVC.
@@ -19,10 +19,11 @@ import pefile
 
 SHIM = "w7shim.dll"
 IMPLEMENTED = {"WaitOnAddress", "WakeByAddressSingle", "WakeByAddressAll",
-               "GetSystemTimePreciseAsFileTime", "ProcessPrng"}
+               "GetSystemTimePreciseAsFileTime", "ProcessPrng",
+               "SetThreadDescription", "GetThreadDescription", "GetHostNameW"}
 # where a forwarded name really lives on Windows 7 (and later)
 FORWARD_TO = {"kernel32.dll": "kernel32", "api-ms-win-core-synch-l1-2-0.dll": "kernel32",
-              "bcryptprimitives.dll": "bcryptprimitives"}
+              "bcryptprimitives.dll": "bcryptprimitives", "ws2_32.dll": "ws2_32"}
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -57,6 +58,7 @@ def main():
             for entry in getattr(pe, "DIRECTORY_ENTRY_IMPORT", []):
                 dll = entry.dll.decode(errors="replace").lower()
                 names = [i.name.decode() for i in entry.imports if i.name]
+                by_ordinal = [i.ordinal for i in entry.imports if not i.name]
                 needed = [n for n in names if n in win8plus]
                 if dll in FORWARD_TO and (needed or dll == "api-ms-win-core-synch-l1-2-0.dll"):
                     for n in names:
@@ -66,6 +68,8 @@ def main():
                         if exports.get(n, target) != target:
                             unfixable.append(f"{fn}: {n} is forwarded to two DLLs")
                         exports[n] = target
+                    if by_ordinal:
+                        unfixable.append(f"{fn}: imports {dll} by ordinal {by_ordinal}; can't forward those")
                     edits.append((entry.struct.Name, len(entry.dll)))
                 elif needed:
                     unfixable.extend(f"{fn}: {dll}!{n}" for n in needed)
@@ -111,6 +115,11 @@ def main():
     cmd = (f'call "{find_vcvars()}" >nul && cl /nologo /O2 /GS- /W3 /LD "{src}" '
            f'/link /NODEFAULTLIB /ENTRY:DllMain /SUBSYSTEM:WINDOWS,6.01 /DEF:w7shim.def '
            f'kernel32.lib /OUT:"{out}"')
+    # forwarders must name functions Windows 7 has; the loader crashes on a missing one
+    bad = sorted(n for n, t in exports.items() if t is not None and n in win8plus)
+    if bad:
+        print("would forward to functions Windows 7 lacks: " + ", ".join(bad))
+        sys.exit(1)
     r = subprocess.run(cmd, shell=True, cwd=work, capture_output=True, text=True)
     print(r.stdout + r.stderr)
     if r.returncode != 0:
