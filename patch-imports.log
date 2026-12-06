@@ -1,0 +1,2 @@
+patched 5 binaries to use w7shim.dll: ErsatzTV-Windows.exe, ersatztv-channel.exe, ffmpeg.exe, ffprobe.exe, libSkiaSharp.dll
+w7shim.dll exports 303 names, implements GetHostNameW, GetSystemTimePreciseAsFileTime, ProcessPrng, SetThreadDescription, WaitOnAddress, WakeByAddressAll, WakeByAddressSingle

@@ -1,0 +1,364 @@
+ffprobe version n8.1.2-etv.12 Copyright (c) 2007-2026 the FFmpeg developers
+built with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)
+configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-w64-mingw32- --arch=x86_64 --target-os=mingw32 --enable-gpl --enable-version3 --disable-debug --disable-w32threads --enable-pthreads --enable-iconv --enable-zlib --enable-libxml2 --enable-libvmaf --disable-libxcb --disable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libshaderc --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --disable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --enable-schannel --enable-sdl2 --enable-libsnappy --enable-libsoxr --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --disable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --disable-ffplay --disable-sdl2 --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs=-lgomp --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-w64-mingw32-gcc --cxx=x86_64-w64-mingw32-g++ --ar=x86_64-w64-mingw32-gcc-ar --ranlib=x86_64-w64-mingw32-gcc-ranlib --nm=x86_64-w64-mingw32-gcc-nm --extra-version=etv.12
+libavutil      60. 26.102 / 60. 26.102
+libavcodec     62. 28.102 / 62. 28.102
+libavformat    62. 12.102 / 62. 12.102
+libavdevice    62.  3.102 / 62.  3.102
+libavfilter    11. 14.102 / 11. 14.102
+libswscale      9.  5.102 /  9.  5.102
+libswresample   6.  3.102 /  6.  3.102
+w7diag on Windows 6.2 build 9200 
+command: "ffprobe.exe" "-version"
+loader snaps enabled
+load   00007ff63d070000  a95b000 \\?\D:\a\legacy-win7-\legacy-win7-\ErsatzTV-Legacy-v26.15.0-win7-x64\ffprobe.exe
+load   00007ff92cae0000   204000 \\?\C:\Windows\System32\ntdll.dll
+load   00007ff92b110000    be000 \\?\C:\Windows\System32\kernel32.dll
+load   00007ff92a600000   371000 \\?\C:\Windows\System32\KernelBase.dll
+load   00007ff928040000    92000 \\?\C:\Windows\System32\apphelp.dll
+load   00007ff92ac20000    b3000 \\?\C:\Windows\System32\advapi32.dll
+load   00007ff92aeb0000    a3000 \\?\C:\Windows\System32\msvcrt.dll
+load   00007ff92aa10000    a7000 \\?\C:\Windows\System32\sechost.dll
+load   00007ff92a9b0000    27000 \\?\C:\Windows\System32\bcrypt.dll
+load   00007ff92bb80000   120000 \\?\C:\Windows\System32\rpcrt4.dll
+load   00007ff92a0d0000   160000 \\?\C:\Windows\System32\crypt32.dll
+load   00007ff92a4f0000   110000 \\?\C:\Windows\System32\ucrtbase.dll
+load   00007ff929c20000    4c000 \\?\C:\Windows\System32\cfgmgr32.dll
+load   00007ff927f80000     b000 \\?\C:\Windows\System32\avrt.dll
+load   00007ff92a9e0000    2c000 \\?\C:\Windows\System32\gdi32.dll
+load   00007ff923a90000   5c7000 \\?\C:\Windows\System32\d2d1.dll
+load   00007ff9291c0000    de000 \\?\C:\Windows\System32\dnsapi.dll
+load   00007ff92a980000    26000 \\?\C:\Windows\System32\win32u.dll
+load   00007ff902b80000   260000 \\?\C:\Windows\System32\DWrite.dll
+load   00007ff92a3d0000   11f000 \\?\C:\Windows\System32\gdi32full.dll
+load   00007ff92a330000    a0000 \\?\C:\Windows\System32\msvcp_win.dll
+load   00007ff92b990000   1a6000 \\?\C:\Windows\System32\user32.dll
+load   00007ff92c960000   136000 \\?\C:\Windows\System32\ole32.dll
+load   00007ff929190000    2d000 \\?\C:\Windows\System32\IPHLPAPI.DLL
+load   00007ff9205a0000     e000 \\?\D:\a\legacy-win7-\legacy-win7-\ErsatzTV-Legacy-v26.15.0-win7-x64\w7shim.dll
+load   00007ff920590000     7000 \\?\C:\Windows\System32\msimg32.dll
+load   00007ff9297b0000    2f000 \\?\C:\Windows\System32\ncrypt.dll
+load   00007ff92b430000   371000 \\?\C:\Windows\System32\combase.dll
+load   00007ff92c880000    da000 \\?\C:\Windows\System32\oleaut32.dll
+load   00007ff92bca0000   75b000 \\?\C:\Windows\System32\shell32.dll
+load   00007ff91ec00000     c000 \\?\C:\Windows\System32\secur32.dll
+load   00007ff92b910000    5f000 \\?\C:\Windows\System32\shlwapi.dll
+load   00007ff92b3b0000    7a000 \\?\C:\Windows\System32\ws2_32.dll
+load   00007ff929530000    2e000 \\?\C:\Windows\System32\userenv.dll
+load   00007ff91c830000    19000 \\?\C:\Windows\System32\usp10.dll
+load   00007ff8fa740000    27000 \\?\C:\Windows\System32\winmm.dll
+load   00007ff91c810000    19000 \\?\C:\Windows\System32\avicap32.dll
+load   00007ff9299a0000    4c000 \\?\C:\Windows\System32\sspicli.dll
+load   00007ff91c7e0000    2b000 \\?\C:\Windows\System32\msvfw32.dll
+load   00007ff8f9dc0000    b2000 \\?\C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_5.82.20348.5139_none_37738d8d16612594\comctl32.dll
+load   00007ff92b7b0000     9000 \\?\C:\Windows\System32\nsi.dll
+load   00007ff92a230000    7f000 \\?\C:\Windows\System32\bcryptprimitives.dll
+load   00007ff92bb40000    31000 \\?\C:\Windows\System32\imm32.dll
+load   00007ff929770000    37000 \\?\C:\Windows\System32\ntasn1.dll
+load   00007ff9296a0000     c000 \\?\C:\Windows\System32\cryptbase.dll
+load   00007ff92aac0000    ea000 \\?\C:\Windows\System32\SHCore.dll
+load   00007ff928880000    17000 \\?\C:\Windows\System32\kernel.appcore.dll
+
+--- last 300 loader/debug messages ---
+02f8:0cd0 @ 01329156 - LdrpInitializeNode - INFO: Calling init routine 00007FF91C8203E0 for DLL "C:\Windows\SYSTEM32\AVICAP32.dll"
+02f8:0cd0 @ 01329156 - LdrpInitializeNode - INFO: Calling init routine 00007FF92B3C58C0 for DLL "C:\Windows\System32\WS2_32.dll"
+02f8:0cd0 @ 01329156 - LdrpInitializeNode - INFO: Calling init routine 00007FF9299B34B0 for DLL "C:\Windows\SYSTEM32\SSPICLI.DLL"
+02f8:0cd0 @ 01329156 - LdrpCallTlsInitializers - INFO: Calling TLS callback 00007FF63F6255D0 for DLL "D:\a\legacy-win7-\legacy-win7-\ErsatzTV-Legacy-v26.15.0-win7-x64\ffprobe.exe" at 00007FF63D070000
+02f8:0cd0 @ 01329156 - LdrpCallTlsInitializers - INFO: Calling TLS callback 00007FF6413494C0 for DLL "D:\a\legacy-win7-\legacy-win7-\ErsatzTV-Legacy-v26.15.0-win7-x64\ffprobe.exe" at 00007FF63D070000
+02f8:0cd0 @ 01329156 - LdrpCallTlsInitializers - INFO: Calling TLS callback 00007FF641273B10 for DLL "D:\a\legacy-win7-\legacy-win7-\ErsatzTV-Legacy-v26.15.0-win7-x64\ffprobe.exe" at 00007FF63D070000
+02f8:0cd0 @ 01329156 - LdrpCallTlsInitializers - INFO: Calling TLS callback 00007FF63ED88800 for DLL "D:\a\legacy-win7-\legacy-win7-\ErsatzTV-Legacy-v26.15.0-win7-x64\ffprobe.exe" at 00007FF63D070000
+02f8:0cd0 @ 01329156 - LdrLoadDll - ENTER: DLL name: api-ms-win-security-systemfunctions-l1-1-0
+02f8:0cd0 @ 01329156 - LdrpPreprocessDllName - INFO: DLL api-ms-win-security-systemfunctions-l1-1-0 was redirected to C:\Windows\SYSTEM32\advapi32.dll by API set
+02f8:0cd0 @ 01329156 - LdrpLoadDllInternal - ENTER: DLL name: C:\Windows\SYSTEM32\advapi32.dll
+02f8:0cd0 @ 01329156 - LdrpLoadDllInternal - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329156 - LdrLoadDll - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329156 - LdrpGetProcedureAddress - INFO: Locating procedure "SystemFunction036" by name
+02f8:0cd0 @ 01329156 - LdrpLoadDllInternal - ENTER: DLL name: CRYPTBASE.DLL
+02f8:0cd0 @ 01329156 - LdrpFindKnownDll - ENTER: DLL name: CRYPTBASE.DLL
+02f8:0cd0 @ 01329156 - LdrpFindKnownDll - RETURN: Status: 0xc0000135
+02f8:0cd0 @ 01329156 - LdrpSearchPath - ENTER: DLL name: CRYPTBASE.DLL
+02f8:0cd0 @ 01329156 - LdrpComputeLazyDllPath - INFO: DLL search path computed: D:\a\legacy-win7-\legacy-win7-\ErsatzTV-Legacy-v26.15.0-win7-x64;C:\Windows\SYSTEM32;C:\Windows\system;C:\Windows;.;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bi
+02f8:0cd0 @ 01329156 - LdrpResolveDllName - ENTER: DLL name: D:\a\legacy-win7-\legacy-win7-\ErsatzTV-Legacy-v26.15.0-win7-x64\CRYPTBASE.DLL
+02f8:0cd0 @ 01329156 - LdrpResolveDllName - INFO: Original status: 0xc0000034
+02f8:0cd0 @ 01329156 - LdrpResolveDllName - RETURN: Status: 0xc0000135
+02f8:0cd0 @ 01329156 - LdrpResolveDllName - ENTER: DLL name: C:\Windows\SYSTEM32\CRYPTBASE.DLL
+02f8:0cd0 @ 01329156 - LdrpResolveDllName - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329156 - LdrpSearchPath - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329156 - LdrpMinimalMapModule - ENTER: DLL name: C:\Windows\SYSTEM32\CRYPTBASE.DLL
+02f8:0cd0 @ 01329156 - LdrpMinimalMapModule - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329156 - LdrpFindDllActivationContext - INFO: Probing for the manifest of DLL "C:\Windows\SYSTEM32\CRYPTBASE.DLL" failed with status 0xc000008a
+02f8:0cd0 @ 01329156 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-errorhandling-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329156 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-libraryloader-l1-2-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329156 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-processthreads-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernel32.dll by API set
+02f8:0cd0 @ 01329156 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-profile-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329156 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-sysinfo-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329156 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-delayload-l1-1-1.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329156 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-delayload-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:19d8 @ 01329156 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlQueryPerformanceCounter" by name
+02f8:0cd0 @ 01329156 - LdrpInitializeNode - INFO: Calling init routine 00007FF9296A2200 for DLL "C:\Windows\SYSTEM32\CRYPTBASE.DLL"
+02f8:0cd0 @ 01329156 - LdrpLoadDllInternal - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329156 - LdrpGetProcedureAddress - INFO: Locating procedure "SystemFunction036" by name
+02f8:0cd0 @ 01329156 - LdrpLoadDllInternal - ENTER: DLL name: bcryptPrimitives.dll
+02f8:0cd0 @ 01329156 - LdrpLoadDllInternal - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329156 - LdrpGetProcedureAddress - INFO: Locating procedure "ProcessPrng" by name
+02f8:0cd0 @ 01329156 - LdrGetDllHandleEx - ENTER: DLL name: kernel32.dll
+02f8:0cd0 @ 01329156 - LdrpFindLoadedDllInternal - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329156 - LdrGetDllHandleEx - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329156 - LdrpGetProcedureAddress - INFO: Locating procedure "GetHandleInformation" by name
+02f8:0cd0 @ 01329156 - LdrpGetProcedureAddress - INFO: Locating procedure "GetTickCount64" by name
+02f8:0cd0 @ 01329156 - LdrpGetProcedureAddress - INFO: Locating procedure "SetThreadDescription" by name
+02f8:0cd0 @ 01329156 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-processthreads-l1-1-3 was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329156 - LdrpLoadDllInternal - ENTER: DLL name: C:\Windows\SYSTEM32\kernelbase.dll
+02f8:0cd0 @ 01329156 - LdrpLoadDllInternal - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329156 - LdrpGetProcedureAddress - INFO: Locating procedure "SetThreadDescription" by name
+02f8:0cd0 @ 01329156 - LdrpGetProcedureAddress - INFO: Locating procedure "GetSystemTimePreciseAsFileTime" by name
+02f8:0cd0 @ 01329156 - LdrLoadDll - ENTER: DLL name: Kernel32.dll
+02f8:0cd0 @ 01329156 - LdrpLoadDllInternal - ENTER: DLL name: Kernel32.dll
+02f8:0cd0 @ 01329156 - LdrpLoadDllInternal - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329156 - LdrLoadDll - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329156 - LdrpGetProcedureAddress - INFO: Locating procedure "GetTickCount64" by name
+02f8:0cd0 @ 01329156 - LdrLoadDll - ENTER: DLL name: vulkan-1.dll
+02f8:0cd0 @ 01329156 - LdrpLoadDllInternal - ENTER: DLL name: vulkan-1.dll
+02f8:0cd0 @ 01329156 - LdrpFindKnownDll - ENTER: DLL name: vulkan-1.dll
+02f8:0cd0 @ 01329156 - LdrpFindKnownDll - RETURN: Status: 0xc0000135
+02f8:0cd0 @ 01329156 - LdrpSearchPath - ENTER: DLL name: vulkan-1.dll
+02f8:0cd0 @ 01329156 - LdrpComputeLazyDllPath - INFO: DLL search path computed: D:\a\legacy-win7-\legacy-win7-\ErsatzTV-Legacy-v26.15.0-win7-x64;C:\Windows\SYSTEM32
+02f8:0cd0 @ 01329156 - LdrpResolveDllName - ENTER: DLL name: D:\a\legacy-win7-\legacy-win7-\ErsatzTV-Legacy-v26.15.0-win7-x64\vulkan-1.dll
+02f8:0cd0 @ 01329156 - LdrpResolveDllName - INFO: Original status: 0xc0000034
+02f8:0cd0 @ 01329156 - LdrpResolveDllName - RETURN: Status: 0xc0000135
+02f8:0cd0 @ 01329156 - LdrpResolveDllName - ENTER: DLL name: C:\Windows\SYSTEM32\vulkan-1.dll
+02f8:0cd0 @ 01329156 - LdrpResolveDllName - INFO: Original status: 0xc0000034
+02f8:0cd0 @ 01329156 - LdrpResolveDllName - RETURN: Status: 0xc0000135
+02f8:0cd0 @ 01329156 - LdrpSearchPath - RETURN: Status: 0xc0000135
+02f8:0cd0 @ 01329156 - LdrpProcessWork - ERROR: Unable to load DLL: "vulkan-1.dll", Parent Module: "(null)", Status: 0xc0000135
+02f8:0cd0 @ 01329156 - LdrpLoadDllInternal - RETURN: Status: 0xc0000135
+02f8:0cd0 @ 01329156 - LdrLoadDll - RETURN: Status: 0xc0000135
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-shcore-obsolete-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\shcore.dll by API set
+02f8:0cd0 @ 01329171 - LdrpLoadDllInternal - ENTER: DLL name: C:\Windows\SYSTEM32\shcore.dll
+02f8:0cd0 @ 01329171 - LdrpFindKnownDll - ENTER: DLL name: shcore.dll
+02f8:0cd0 @ 01329171 - LdrpFindKnownDll - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329171 - LdrpMinimalMapModule - ENTER: DLL name: C:\Windows\System32\shcore.dll
+02f8:0cd0 @ 01329171 - LdrpMinimalMapModule - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329171 - LdrpFindDllActivationContext - INFO: Probing for the manifest of DLL "C:\Windows\System32\shcore.dll" failed with status 0xc000008a
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-crt-runtime-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\ucrtbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-crt-private-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\ucrtbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-crt-string-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\ucrtbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-libraryloader-l1-2-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-synch-l1-2-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-synch-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-heap-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-errorhandling-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-eventing-provider-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-util-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernel32.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-threadpool-l1-2-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-processthreads-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernel32.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-localization-l1-2-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-debug-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-handle-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-rtlsupport-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\ntdll.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-processthreads-l1-1-1.dll was redirected to C:\Windows\SYSTEM32\kernel32.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-profile-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-sysinfo-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-interlocked-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-heap-l2-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-shlwapi-obsolete-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-registry-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-security-base-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-memory-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-string-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-file-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-shlwapi-legacy-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-processenvironment-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-wow64-l1-1-1.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-sysinfo-l1-2-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-string-l2-1-1.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-largeinteger-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-quirks-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-io-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernel32.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-file-l2-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-file-l1-2-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-threadpool-legacy-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-atoms-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernel32.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-errorhandling-l1-1-2.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-version-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-string-obsolete-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernel32.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-localization-obsolete-l1-2-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-path-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-apiquery-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\ntdll.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-delayload-l1-1-1.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-delayload-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlAcquireSRWLockShared" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlReleaseSRWLockShared" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlAcquireSRWLockExclusive" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlDeleteCriticalSection" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlReleaseSRWLockExclusive" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlEnterCriticalSection" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlInitializeCriticalSection" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlLeaveCriticalSection" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlInitializeSRWLock" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlTryAcquireSRWLockExclusive" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlFreeHeap" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlAllocateHeap" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlSetLastWin32Error" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "EtwEventSetInformation" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "EtwEventRegister" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "EtwEventWriteTransfer" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "EtwEventActivityIdControl" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "EtwEventUnregister" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlEncodePointer" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlDecodePointer" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "TpWaitForTimer" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "TpReleaseTimer" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "TpSetTimer" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "TpSetWait" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "TpWaitForWait" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "TpReleaseWait" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "TpDisassociateCallback" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "TpCallbackUnloadDllOnCompletion" by name
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-processthreads-l1-1-0 was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "OpenProcessToken" by name
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-processthreads-l1-1-0 was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "OpenThreadToken" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlQueryPerformanceCounter" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlInitializeSListHead" by name
+02f8:0cd0 @ 01329171 - LdrpInitializeNode - INFO: Calling init routine 00007FF92AB08F60 for DLL "C:\Windows\System32\shcore.dll"
+02f8:0cd0 @ 01329171 - LdrpLoadDllInternal - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "CommandLineToArgvW" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "SHStrDupW" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "SHStrDupA" by name
+02f8:0cd0 @ 01329171 - LdrLoadDll - ENTER: DLL name: api-ms-win-appmodel-runtime-l1-1-2
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-appmodel-runtime-l1-1-2 was redirected to C:\Windows\SYSTEM32\kernel.appcore.dll by API set
+02f8:0cd0 @ 01329171 - LdrpLoadDllInternal - ENTER: DLL name: C:\Windows\SYSTEM32\kernel.appcore.dll
+02f8:0cd0 @ 01329171 - LdrpFindKnownDll - ENTER: DLL name: kernel.appcore.dll
+02f8:0cd0 @ 01329171 - LdrpFindKnownDll - RETURN: Status: 0xc0000135
+02f8:0cd0 @ 01329171 - LdrpResolveDllName - ENTER: DLL name: C:\Windows\SYSTEM32\kernel.appcore.dll
+02f8:0cd0 @ 01329171 - LdrpResolveDllName - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329171 - LdrpMinimalMapModule - ENTER: DLL name: C:\Windows\SYSTEM32\kernel.appcore.dll
+02f8:0cd0 @ 01329171 - LdrpMinimalMapModule - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329171 - LdrpFindDllActivationContext - INFO: Probing for the manifest of DLL "C:\Windows\SYSTEM32\kernel.appcore.dll" failed with status 0xc000008a
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-libraryloader-l1-2-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-profile-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-processthreads-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernel32.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-sysinfo-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-rtlsupport-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\ntdll.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-errorhandling-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-psm-key-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-psm-key-l1-1-1.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-security-base-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-apiquery-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\ntdll.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-heap-l2-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-registry-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-string-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-localization-l1-2-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-debug-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-handle-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-delayload-l1-1-1.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-delayload-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlQueryPerformanceCounter" by name
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-processthreads-l1-1-0 was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "InitializeProcThreadAttributeList" by name
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-processthreads-l1-1-0 was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "OpenProcessToken" by name
+02f8:0cd0 @ 01329171 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-processthreads-l1-1-0 was redirected to C:\Windows\SYSTEM32\kernelbase.dll by API set
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "UpdateProcThreadAttribute" by name
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlSetLastWin32Error" by name
+02f8:0cd0 @ 01329171 - LdrpInitializeNode - INFO: Calling init routine 00007FF928883F00 for DLL "C:\Windows\SYSTEM32\kernel.appcore.dll"
+02f8:0cd0 @ 01329171 - LdrpLoadDllInternal - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329171 - LdrLoadDll - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "AppPolicyGetProcessTerminationMethod" by name
+02f8:0cd0 @ 01329171 - LdrGetDllHandleEx - ENTER: DLL name: mscoree.dll
+02f8:0cd0 @ 01329171 - LdrpFindLoadedDllInternal - RETURN: Status: 0xc0000135
+02f8:0cd0 @ 01329171 - LdrGetDllHandleEx - RETURN: Status: 0xc0000135
+02f8:0cd0 @ 01329171 - LdrShutdownProcess - INFO: Process 0x00000000000002F8 ("ffprobe.exe" "-version") exiting
+02f8:0cd0 @ 01329171 - LdrGetDllHandleEx - ENTER: DLL name: ntdll.dll
+02f8:0cd0 @ 01329171 - LdrpFindLoadedDllInternal - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329171 - LdrGetDllHandleEx - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlDllShutdownInProgress" by name
+02f8:0cd0 @ 01329171 - LdrGetDllHandleEx - ENTER: DLL name: ntdll.dll
+02f8:0cd0 @ 01329171 - LdrpFindLoadedDllInternal - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329171 - LdrGetDllHandleEx - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlDllShutdownInProgress" by name
+02f8:0cd0 @ 01329171 - LdrGetDllHandleEx - ENTER: DLL name: ntdll.dll
+02f8:0cd0 @ 01329171 - LdrpFindLoadedDllInternal - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329171 - LdrGetDllHandleEx - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329171 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlDllShutdownInProgress" by name
+02f8:0cd0 @ 01329187 - LdrGetDllHandleEx - ENTER: DLL name: ntdll.dll
+02f8:0cd0 @ 01329187 - LdrpFindLoadedDllInternal - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329187 - LdrGetDllHandleEx - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlDllShutdownInProgress" by name
+02f8:0cd0 @ 01329187 - LdrGetDllHandleEx - ENTER: DLL name: ntdll.dll
+02f8:0cd0 @ 01329187 - LdrpFindLoadedDllInternal - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329187 - LdrGetDllHandleEx - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlDllShutdownInProgress" by name
+02f8:0cd0 @ 01329187 - LdrGetDllHandleEx - ENTER: DLL name: ntdll.dll
+02f8:0cd0 @ 01329187 - LdrpFindLoadedDllInternal - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329187 - LdrGetDllHandleEx - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlDllShutdownInProgress" by name
+02f8:0cd0 @ 01329187 - LdrpPreprocessDllName - INFO: DLL api-ms-win-core-com-private-l1-1-0.dll was redirected to C:\Windows\SYSTEM32\combase.dll by API set
+02f8:0cd0 @ 01329187 - LdrpLoadDllInternal - ENTER: DLL name: C:\Windows\SYSTEM32\combase.dll
+02f8:0cd0 @ 01329187 - LdrpLoadDllInternal - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "InternalIrotRevoke" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "InternalIsApartmentInitialized" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "InternalIsProcessInitialized" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "InternalSTAInvoke" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "ReleaseFuncDescs" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "InternalOleModalLoopBlockFn" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "InternalSetAptCallCtrlOnTlsIfRequired" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "NdrOleDllGetClassObject" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "NdrExtStubInitialize" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "InternalCCGetClassInformationForDde" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "InternalCCGetClassInformationFromKey" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "InternalCCSetDdeServerWindow" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "NdrpFindInterface" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "InternalIrotRegister" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "InternalIrotEnumRunning2" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "CLSIDFromOle1Class" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "SetCleanupFlag" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "InternalCreateIdentityHandler" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "InternalCreateCAggId" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "InternalDoATClassCreate" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "CoGetInstanceFromFile" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "InternalTlsAllocData" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "CleanupOleStateInAllTls" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "CleanupTlsOleState" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "ClearCleanupFlag" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "CoUnloadingWOW" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "CoRegisterSurrogateEx" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "CoRegisterMessageFilter" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "CoInitializeWOW" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "InternalIrotGetTimeOfLastChange2" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "InternalIrotIsRunning2" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "InternalIrotNoteChangeTime" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "GetFuncDescs" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "InternalCallFrameExceptionFilter" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "InternalCoUnregisterDisconnectCallback" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "InternalNotifyDDStartOrStop" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "InternalCoRegisterDisconnectCallback" by name
+02f8:0cd0 @ 01329187 - LdrGetDllHandleEx - ENTER: DLL name: ntdll.dll
+02f8:0cd0 @ 01329187 - LdrpFindLoadedDllInternal - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329187 - LdrGetDllHandleEx - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlDllShutdownInProgress" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlDllShutdownInProgress" by name
+02f8:0cd0 @ 01329187 - LdrGetDllHandleEx - ENTER: DLL name: ntdll.dll
+02f8:0cd0 @ 01329187 - LdrpFindLoadedDllInternal - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329187 - LdrGetDllHandleEx - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlDllShutdownInProgress" by name
+02f8:0cd0 @ 01329187 - LdrGetDllHandleEx - ENTER: DLL name: ntdll.dll
+02f8:0cd0 @ 01329187 - LdrpFindLoadedDllInternal - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329187 - LdrGetDllHandleEx - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlDllShutdownInProgress" by name
+02f8:0cd0 @ 01329187 - LdrGetDllHandleEx - ENTER: DLL name: ntdll.dll
+02f8:0cd0 @ 01329187 - LdrpFindLoadedDllInternal - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329187 - LdrGetDllHandleEx - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlDllShutdownInProgress" by name
+02f8:0cd0 @ 01329187 - LdrGetDllHandleEx - ENTER: DLL name: ntdll.dll
+02f8:0cd0 @ 01329187 - LdrpFindLoadedDllInternal - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329187 - LdrGetDllHandleEx - RETURN: Status: 0x00000000
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "RtlDllShutdownInProgress" by name
+02f8:0cd0 @ 01329187 - LdrpGetProcedureAddress - INFO: Locating procedure "NtQueryWnfStateData" by name
+02f8:0cd0 @ 01329187 - LdrpCallTlsInitializers - INFO: Calling TLS callback 00007FF63F6255D0 for DLL "D:\a\legacy-win7-\legacy-win7-\ErsatzTV-Legacy-v26.15.0-win7-x64\ffprobe.exe" at 00007FF63D070000
+02f8:0cd0 @ 01329187 - LdrpCallTlsInitializers - INFO: Calling TLS callback 00007FF6413494C0 for DLL "D:\a\legacy-win7-\legacy-win7-\ErsatzTV-Legacy-v26.15.0-win7-x64\ffprobe.exe" at 00007FF63D070000
+02f8:0cd0 @ 01329187 - LdrpCallTlsInitializers - INFO: Calling TLS callback 00007FF641273B10 for DLL "D:\a\legacy-win7-\legacy-win7-\ErsatzTV-Legacy-v26.15.0-win7-x64\ffprobe.exe" at 00007FF63D070000
+02f8:0cd0 @ 01329187 - LdrpCallTlsInitializers - INFO: Calling TLS callback 00007FF63ED88800 for DLL "D:\a\legacy-win7-\legacy-win7-\ErsatzTV-Legacy-v26.15.0-win7-x64\ffprobe.exe" at 00007FF63D070000
+
+exit code 0 (0x00000000)

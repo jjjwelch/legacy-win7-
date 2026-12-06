@@ -1,0 +1,32 @@
+== W7SHIM_FORCE_FALLBACK=''
+w7diag: modules loaded by ffprobe: 48
+ffmpeg version n8.1.2-etv.12 Copyright (c) 2000-2026 the FFmpeg developers
+ffprobe version n8.1.2-etv.12 Copyright (c) 2007-2026 the FFmpeg developers
+5.023223
+ersatztv-channel.exe: 0
+ErsatzTV-Windows.exe: still running
+-- before start:
+-- after:
+ErsatzTV.exe                  7268 Console                    2    276,252 K
+  TCP    0.0.0.0:8409           0.0.0.0:0              LISTENING       7268
+  TCP    0.0.0.0:8410           0.0.0.0:0              LISTENING       7268
+  TCP    [::]:8409              [::]:0                 LISTENING       7268
+  TCP    [::]:8410              [::]:0                 LISTENING       7268
+<title>ErsatzTV Legacy</title>
+ErsatzTV on :8409 answered /api/version (401) after 2s; / answered 200
+== W7SHIM_FORCE_FALLBACK='1'
+w7diag: modules loaded by ffprobe: 47
+ffmpeg version n8.1.2-etv.12 Copyright (c) 2000-2026 the FFmpeg developers
+ffprobe version n8.1.2-etv.12 Copyright (c) 2007-2026 the FFmpeg developers
+5.023223
+ersatztv-channel.exe: 0
+ErsatzTV-Windows.exe: still running
+-- before start:
+-- after:
+ErsatzTV.exe                  2716 Console                    2    269,844 K
+  TCP    0.0.0.0:8419           0.0.0.0:0              LISTENING       2716
+  TCP    0.0.0.0:8420           0.0.0.0:0              LISTENING       2716
+  TCP    [::]:8419              [::]:0                 LISTENING       2716
+  TCP    [::]:8420              [::]:0                 LISTENING       2716
+<title>ErsatzTV Legacy</title>
+ErsatzTV on :8419 answered /api/version (401) after 2s; / answered 200

@@ -1,0 +1,10 @@
+Collecting pefile
+  Downloading pefile-2024.8.26-py3-none-any.whl.metadata (1.4 kB)
+Collecting ziglang==0.17.1
+  Downloading ziglang-0.17.1-py3-none-win_amd64.whl.metadata (3.2 kB)
+Downloading ziglang-0.17.1-py3-none-win_amd64.whl (101.9 MB)
+   ---------------------------------------- 101.9/101.9 MB 43.1 MB/s  0:00:02
+Downloading pefile-2024.8.26-py3-none-any.whl (74 kB)
+Installing collected packages: ziglang, pefile
+
+Successfully installed pefile-2024.8.26 ziglang-0.17.1

@@ -1,0 +1,25 @@
+ffmpeg-n8.1.2-etv.12-win64-gpl-8.1.zip: OK
+ffmpeg 8.1.2-12 (ErsatzTV/ErsatzTV-ffmpeg) win64 -> out/ffmpeg
+next v0.2.10 (ErsatzTV/next) windows-x64 -> out/next
+out/ffmpeg/bin:
+total 321236
+drwxr-xr-x 1 runneradmin 197121         0 Dec  4 20:24 .
+drwxr-xr-x 1 runneradmin 197121         0 Dec  4 20:24 ..
+-rwxr-xr-x 1 runneradmin 197121 164574208 Dec  4 20:24 ffmpeg.exe
+-rwxr-xr-x 1 runneradmin 197121 164368384 Dec  4 20:24 ffprobe.exe
+
+out/launcher:
+total 448
+drwxr-xr-x 1 runneradmin 197121      0 Dec  6 14:31 .
+drwxr-xr-x 1 runneradmin 197121      0 Dec  6 14:31 ..
+-rwxr-xr-x 1 runneradmin 197121 455624 Dec  6 14:31 ErsatzTV-Windows.exe
+
+out/next:
+total 19088
+drwxr-xr-x 1 runneradmin 197121        0 Dec  5 12:50 .
+drwxr-xr-x 1 runneradmin 197121        0 Dec  6 14:31 ..
+-rwxr-xr-x 1 runneradmin 197121 10938632 Dec  5 12:50 ersatztv-channel.exe
+-rwxr-xr-x 1 runneradmin 197121  3561224 Dec  5 12:50 ersatztv-playout-generator.exe
+-rwxr-xr-x 1 runneradmin 197121  4461320 Dec  5 12:50 ersatztv.exe
+-rw-r--r-- 1 runneradmin 197121     1074 Dec  5 12:50 libvpl-LICENSE.txt
+-rwxr-xr-x 1 runneradmin 197121   570128 Dec  5 12:50 libvpl.dll

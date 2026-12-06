@@ -1,0 +1,110 @@
+2026-12-06 14:32:00.252 +00:00 [INF] ErsatzTV Legacy version v26.15.0-win7
+2026-12-06 14:32:00.286 +00:00 [INF] Database is at C:\Users\runneradmin\AppData\Local\ersatztv\ersatztv.sqlite3
+2026-12-06 14:32:00.295 +00:00 [INF] Transcode folder is C:\Users\runneradmin\AppData\Local\etv-transcode
+2026-12-06 14:32:00.370 +00:00 [INF] Using Lucene (embedded) search index backend
+2026-12-06 14:32:00.418 +00:00 [WRN] No XML encryptor configured. Key {e9759999-4c69-4584-8ce6-8a00257b8f43} may be persisted to storage in unencrypted form.
+2026-12-06 14:32:00.444 +00:00 [INF] Server will listen on streaming port 8409, UI port 8409 - try UI at http://localhost:8409
+2026-12-06 14:32:00.453 +00:00 [INF] Worker service started
+2026-12-06 14:32:00.456 +00:00 [INF] FFmpeg worker service started
+2026-12-06 14:32:00.492 +00:00 [INF] Created new API key
+2026-12-06 14:32:00.541 +00:00 [INF] ErsatzTV Next version 0.2.10+windows-x64 (082ecb3598476a8a340c679e31d03626c0ca2a52)
+2026-12-06 14:32:00.587 +00:00 [INF] Extracting empty database to C:\Users\runneradmin\AppData\Local\ersatztv\ersatztv.sqlite3
+2026-12-06 14:32:00.591 +00:00 [INF] Applying database migrations
+2026-12-06 14:32:02.368 +00:00 [INF] Initializing database
+2026-12-06 14:32:02.921 +00:00 [INF] Done applying database migrations
+2026-12-06 14:32:02.923 +00:00 [INF] Emptying transcode cache folder
+2026-12-06 14:32:02.924 +00:00 [INF] Done emptying transcode cache folder
+2026-12-06 14:32:02.924 +00:00 [INF] Cleaning database
+2026-12-06 14:32:02.927 +00:00 [INF] Search index worker service started
+2026-12-06 14:32:02.927 +00:00 [INF] Scheduler service started
+2026-12-06 14:32:03.088 +00:00 [INF] Located ffmpeg at D:\a\legacy-win7-\legacy-win7-\ErsatzTV-Legacy-v26.15.0-win7-x64\ffmpeg.exe
+2026-12-06 14:32:03.094 +00:00 [INF] Located ffprobe at D:\a\legacy-win7-\legacy-win7-\ErsatzTV-Legacy-v26.15.0-win7-x64\ffprobe.exe
+2026-12-06 14:32:03.107 +00:00 [INF] Done cleaning database
+2026-12-06 14:32:03.112 +00:00 [INF] Initializing search index
+2026-12-06 14:32:03.236 +00:00 [WRN] Search index failed to initialize; will delete and recreate
+2026-12-06 14:32:03.245 +00:00 [INF] Done initializing search index
+2026-12-06 14:32:03.245 +00:00 [INF] Migrating search index to version 50
+2026-12-06 14:32:04.060 +00:00 [INF] Done migrating search index in 804 milliseconds
+2026-12-06 14:32:04.062 +00:00 [INF] Jellyfin service started; secrets are at C:\Users\runneradmin\AppData\Local\ersatztv\jellyfin-secrets.json
+2026-12-06 14:32:04.063 +00:00 [INF] Plex service started; secrets are at C:\Users\runneradmin\AppData\Local\ersatztv\plex-secrets.json
+2026-12-06 14:32:04.069 +00:00 [INF] Emby service started; secrets are at C:\Users\runneradmin\AppData\Local\ersatztv\emby-secrets.json
+2026-12-06 14:32:05.630 +00:00 [INF] ErsatzTV Next hardware probe found no available hardware acceleration
+2026-12-06 14:32:05.998 +00:00 [INF] Scanner service started
+2026-12-06 14:32:08.425 +00:00 [INF] ErsatzTV Legacy version v26.15.0-win7
+2026-12-06 14:32:08.448 +00:00 [INF] Database is at C:\Users\runneradmin\AppData\Local\ersatztv\ersatztv.sqlite3
+2026-12-06 14:32:08.457 +00:00 [INF] Transcode folder is C:\Users\runneradmin\AppData\Local\etv-transcode
+2026-12-06 14:32:08.534 +00:00 [INF] Using Lucene (embedded) search index backend
+2026-12-06 14:32:08.598 +00:00 [INF] Server will listen on streaming port 8410, UI port 8409 - try UI at http://localhost:8409
+2026-12-06 14:32:08.611 +00:00 [INF] Worker service started
+2026-12-06 14:32:08.614 +00:00 [INF] FFmpeg worker service started
+2026-12-06 14:32:08.695 +00:00 [INF] ErsatzTV Next version 0.2.10+windows-x64 (082ecb3598476a8a340c679e31d03626c0ca2a52)
+2026-12-06 14:32:08.744 +00:00 [INF] Applying database migrations
+2026-12-06 14:32:10.471 +00:00 [INF] Initializing database
+2026-12-06 14:32:10.533 +00:00 [INF] Done applying database migrations
+2026-12-06 14:32:10.534 +00:00 [INF] Cleaning database
+2026-12-06 14:32:10.535 +00:00 [INF] Emptying transcode cache folder
+2026-12-06 14:32:10.536 +00:00 [INF] Done emptying transcode cache folder
+2026-12-06 14:32:10.536 +00:00 [INF] Cleaning channel cache
+2026-12-06 14:32:10.537 +00:00 [INF] Search index worker service started
+2026-12-06 14:32:10.538 +00:00 [INF] Scheduler service started
+2026-12-06 14:32:10.618 +00:00 [INF] Located ffmpeg at D:\a\legacy-win7-\legacy-win7-\ErsatzTV-Legacy-v26.15.0-win7-x64\ffmpeg.exe
+2026-12-06 14:32:10.620 +00:00 [INF] Located ffprobe at D:\a\legacy-win7-\legacy-win7-\ErsatzTV-Legacy-v26.15.0-win7-x64\ffprobe.exe
+2026-12-06 14:32:10.762 +00:00 [INF] Done cleaning database
+2026-12-06 14:32:10.769 +00:00 [INF] Initializing search index
+2026-12-06 14:32:10.875 +00:00 [WRN] Search index failed to initialize; will delete and recreate
+2026-12-06 14:32:11.005 +00:00 [INF] Done initializing search index
+2026-12-06 14:32:11.005 +00:00 [INF] Migrating search index to version 50
+2026-12-06 14:32:16.882 +00:00 [INF] ErsatzTV Legacy version v26.15.0-win7
+2026-12-06 14:32:16.908 +00:00 [INF] Database is at C:\Users\runneradmin\AppData\Local\ersatztv\ersatztv.sqlite3
+2026-12-06 14:32:16.918 +00:00 [INF] Transcode folder is C:\Users\runneradmin\AppData\Local\etv-transcode
+2026-12-06 14:32:17.001 +00:00 [INF] Using Lucene (embedded) search index backend
+2026-12-06 14:32:17.066 +00:00 [INF] Server will listen on streaming port 8409, UI port 8409 - try UI at http://localhost:8409
+2026-12-06 14:32:17.076 +00:00 [INF] FFmpeg worker service started
+2026-12-06 14:32:17.089 +00:00 [INF] Worker service started
+2026-12-06 14:32:17.161 +00:00 [INF] ErsatzTV Next version 0.2.10+windows-x64 (082ecb3598476a8a340c679e31d03626c0ca2a52)
+2026-12-06 14:32:17.201 +00:00 [INF] Applying database migrations
+2026-12-06 14:32:18.875 +00:00 [INF] Initializing database
+2026-12-06 14:32:19.061 +00:00 [INF] Done applying database migrations
+2026-12-06 14:32:19.062 +00:00 [INF] Cleaning database
+2026-12-06 14:32:19.064 +00:00 [INF] Emptying transcode cache folder
+2026-12-06 14:32:19.065 +00:00 [INF] Done emptying transcode cache folder
+2026-12-06 14:32:19.065 +00:00 [INF] Cleaning channel cache
+2026-12-06 14:32:19.067 +00:00 [INF] Search index worker service started
+2026-12-06 14:32:19.068 +00:00 [INF] Scheduler service started
+2026-12-06 14:32:19.152 +00:00 [INF] Located ffmpeg at D:\a\legacy-win7-\legacy-win7-\ErsatzTV-Legacy-v26.15.0-win7-x64\ffmpeg.exe
+2026-12-06 14:32:19.215 +00:00 [INF] Located ffprobe at D:\a\legacy-win7-\legacy-win7-\ErsatzTV-Legacy-v26.15.0-win7-x64\ffprobe.exe
+2026-12-06 14:32:19.246 +00:00 [INF] Done cleaning database
+2026-12-06 14:32:19.252 +00:00 [INF] Initializing search index
+2026-12-06 14:32:19.336 +00:00 [WRN] Search index failed to initialize; will delete and recreate
+2026-12-06 14:32:19.377 +00:00 [INF] Done initializing search index
+2026-12-06 14:32:19.377 +00:00 [INF] Migrating search index to version 50
+2026-12-06 14:32:20.186 +00:00 [INF] Done migrating search index in 799 milliseconds
+2026-12-06 14:32:20.187 +00:00 [INF] Emby service started; secrets are at C:\Users\runneradmin\AppData\Local\ersatztv\emby-secrets.json
+2026-12-06 14:32:20.187 +00:00 [INF] Scanner service started
+2026-12-06 14:32:20.187 +00:00 [INF] Plex service started; secrets are at C:\Users\runneradmin\AppData\Local\ersatztv\plex-secrets.json
+2026-12-06 14:32:20.187 +00:00 [INF] Jellyfin service started; secrets are at C:\Users\runneradmin\AppData\Local\ersatztv\jellyfin-secrets.json
+2026-12-06 14:32:21.201 +00:00 [INF] ErsatzTV Next hardware probe found no available hardware acceleration
+2026-12-06 14:32:25.182 +00:00 [INF] ErsatzTV Legacy version v26.15.0-win7
+2026-12-06 14:32:25.205 +00:00 [INF] Database is at C:\Users\runneradmin\AppData\Local\ersatztv\ersatztv.sqlite3
+2026-12-06 14:32:25.213 +00:00 [INF] Transcode folder is C:\Users\runneradmin\AppData\Local\etv-transcode
+2026-12-06 14:32:25.290 +00:00 [INF] Using Lucene (embedded) search index backend
+2026-12-06 14:32:25.356 +00:00 [INF] Server will listen on streaming port 8420, UI port 8419 - try UI at http://localhost:8419
+2026-12-06 14:32:25.365 +00:00 [INF] Worker service started
+2026-12-06 14:32:25.368 +00:00 [INF] FFmpeg worker service started
+2026-12-06 14:32:25.450 +00:00 [INF] ErsatzTV Next version 0.2.10+windows-x64 (082ecb3598476a8a340c679e31d03626c0ca2a52)
+2026-12-06 14:32:25.514 +00:00 [INF] Applying database migrations
+2026-12-06 14:32:27.262 +00:00 [INF] Initializing database
+2026-12-06 14:32:27.311 +00:00 [INF] Done applying database migrations
+2026-12-06 14:32:27.311 +00:00 [INF] Search index worker service started
+2026-12-06 14:32:27.311 +00:00 [INF] Cleaning database
+2026-12-06 14:32:27.312 +00:00 [INF] Scheduler service started
+2026-12-06 14:32:27.313 +00:00 [INF] Emptying transcode cache folder
+2026-12-06 14:32:27.314 +00:00 [INF] Done emptying transcode cache folder
+2026-12-06 14:32:27.315 +00:00 [INF] Cleaning channel cache
+2026-12-06 14:32:27.400 +00:00 [INF] Located ffmpeg at D:\a\legacy-win7-\legacy-win7-\ErsatzTV-Legacy-v26.15.0-win7-x64\ffmpeg.exe
+2026-12-06 14:32:27.402 +00:00 [INF] Located ffprobe at D:\a\legacy-win7-\legacy-win7-\ErsatzTV-Legacy-v26.15.0-win7-x64\ffprobe.exe
+2026-12-06 14:32:27.522 +00:00 [INF] Done cleaning database
+2026-12-06 14:32:27.530 +00:00 [INF] Initializing search index
+2026-12-06 14:32:27.657 +00:00 [WRN] Search index failed to initialize; will delete and recreate
+2026-12-06 14:32:27.761 +00:00 [INF] Done initializing search index
+2026-12-06 14:32:27.761 +00:00 [INF] Migrating search index to version 50
