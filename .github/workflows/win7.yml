@@ -105,40 +105,55 @@ jobs:
           } 2>&1 | tee logs/downloads.log
           ls -la out/ffmpeg/bin out/next out/launcher >> logs/downloads.log
 
-      - name: Scan imports for Windows 7
-        continue-on-error: true
-        run: |
-          set -o pipefail
-          python scripts/win7/check-imports.py logs/win7-imports.md out/app out/ffmpeg out/next out/launcher 2>&1 | tail -n 400 > logs/check-imports.log
-
-      - name: Smoke test (starts and serves the UI)
-        continue-on-error: true
-        run: |
-          cd out/app
-          cp ../ffmpeg/bin/*.exe .
-          ETV_UI_PORT=8409 ./ErsatzTV.exe > ../../logs/smoke.log 2>&1 &
-          for i in $(seq 1 60); do
-            sleep 2
-            code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8409/ || true)
-            if [ "$code" = "200" ] || [ "$code" = "302" ]; then echo "UI answered $code after $((i*2))s" >> ../../logs/smoke.log; break; fi
-          done
-          taskkill //F //IM ErsatzTV.exe || true
-          rm -f ffmpeg.exe ffprobe.exe ffplay.exe
-
-      - name: Package
+      - name: Assemble and patch for Windows 7
         run: |
           name="ErsatzTV-Legacy-${VERSION}-win7-x64"
           echo "RELEASE_NAME=$name" >> "$GITHUB_ENV"
-          mkdir "$name"
-          cp -a out/app/. "$name/"
-          cp out/ffmpeg/bin/*.exe "$name/"
-          cp -a out/launcher/. "$name/"
-          cp out/next/ersatztv-channel.exe out/next/libvpl.dll out/next/libvpl-LICENSE.txt "$name/"
-          cp scripts/win7/README-Windows7.txt "$name/" 2>/dev/null || true
-          7z a -t7z -mx=9 "$name.7z" "$name" > logs/7z.log
+          scripts/win7/assemble.sh "$name" logs
+
+      # the runner is Windows Server, so W7SHIM_FORCE_FALLBACK runs the shim's Windows 7 code paths
+      - name: Smoke test
+        run: |
+          set -o pipefail
+          cd "$RELEASE_NAME"
+          t=../logs/smoke.log
+          for fallback in "" 1; do
+            export W7SHIM_FORCE_FALLBACK=$fallback
+            echo "== W7SHIM_FORCE_FALLBACK='$fallback'" >> $t
+            ./ffmpeg.exe -hide_banner -version | head -n 1 >> $t
+            ./ffprobe.exe -hide_banner -version | head -n 1 >> $t
+            ./ffmpeg.exe -hide_banner -loglevel error -f lavfi -i testsrc2=duration=5:size=1280x720:rate=30 \
+              -f lavfi -i sine=duration=5 -c:v libx264 -threads 8 -c:a aac -f mpegts -y smoke.ts >> $t 2>&1
+            ./ffprobe.exe -hide_banner -loglevel error -show_entries format=duration -of csv=p=0 smoke.ts >> $t
+            rm -f smoke.ts
+            # any exit code is fine except the loader's (0xC0000135 dll not found, 0xC0000139 entry point not found)
+            for exe in ersatztv-channel.exe ErsatzTV-Windows.exe; do
+              code="$(powershell -NoProfile -Command "\$p = Start-Process -FilePath '.\\$exe' -ArgumentList '--version' -PassThru -WindowStyle Hidden; if (\$p.WaitForExit(8000)) { \$p.ExitCode } else { \$p.Kill(); 'still running' }" | tr -d '\r')"
+              taskkill //F //IM ErsatzTV.exe > /dev/null 2>&1 || true
+              echo "$exe: $code" >> $t
+              case "$code" in -1073741515|-1073741511|-1073741502|-1073741701) exit 1 ;; esac
+            done
+            ETV_UI_PORT=8409 ./ErsatzTV.exe > ../logs/smoke-etv$fallback.log 2>&1 &
+            ok=""
+            for i in $(seq 1 90); do
+              sleep 2
+              code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8409/ || true)
+              if [ "$code" = "200" ] || [ "$code" = "302" ]; then ok="UI answered $code after $((i*2))s"; break; fi
+            done
+            taskkill //F //IM ErsatzTV.exe > /dev/null 2>&1 || true
+            sleep 3
+            echo "${ok:-UI did not answer}" >> $t
+            [ -n "$ok" ] || exit 1
+          done
+          cat $t
+
+      - name: Package
+        run: |
+          7z a -t7z -mx=9 "$RELEASE_NAME.7z" "$RELEASE_NAME" > logs/7z.log
+          sha256sum "$RELEASE_NAME.7z" | tee "$RELEASE_NAME.7z.sha256"
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ env.RELEASE_NAME }}
           path: ${{ env.RELEASE_NAME }}.7z
@@ -152,7 +167,7 @@ jobs:
           gh release view "$tag" > /dev/null 2>&1 || \
             gh release create "$tag" --prerelease --title "ErsatzTV Legacy for Windows 7 ($tag)" \
               --notes-file scripts/win7/RELEASE-NOTES.md --target "$GITHUB_SHA"
-          gh release upload "$tag" "$RELEASE_NAME.7z" --clobber
+          gh release upload "$tag" "$RELEASE_NAME.7z" "$RELEASE_NAME.7z.sha256" logs/win7-imports.md --clobber
 
       # log tails as annotations and the full logs on a branch, so they can be read without the Actions UI
       - name: Report logs

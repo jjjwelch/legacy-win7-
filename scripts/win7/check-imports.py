@@ -12,7 +12,7 @@ Functions the headers do not declare at all (mostly ntdll internals) are listed
 separately for review. DLL names that do not exist on Windows 7 (newer API sets)
 are reported too.
 
-usage: check-imports.py <report.md> <folder> [<folder> ...]
+usage: check-imports.py <report.md> [--json <analysis.json>] <folder> [<folder> ...]
 exit code: 0 always; read the report. Set WIN7_STRICT=1 to exit 1 on load-time problems.
 """
 import os
@@ -40,11 +40,17 @@ SYSTEM_DLLS = {
 # DLLs that exist on Windows 7 but are not header-checked here.
 OTHER_WIN7_DLLS = {
     "msvcp_win.dll", "dbgeng.dll", "msi.dll", "wsock32.dll", "api-ms-win-core-winrt-l1-1-0.dll",
+    "avicap32.dll", "fontsub.dll", "mscoree.dll", "msvfw32.dll", "d3dcompiler_47.dll",
 }
+# missing on every Windows unless the user installs it; the module is optional (NVIDIA CUDA)
+OPTIONAL_DLLS = {"cudart64_12.dll", "nvcuda.dll"}
 # Windows 7 SP1 API sets (l1-1-0 only) and the UCRT forwarders KB2999226 adds.
 WIN7_APISET = re.compile(r"^api-ms-win-(crt-[a-z]+-l1-1-0|core-[a-z0-9-]+-l1-1-0|security-base-l1-1-0|"
                          r"security-lsalookup-l1-1-0|security-sddl-l1-1-0|service-[a-z-]+-l1-1-0)\.dll$")
 # Functions added by updates the README makes a prerequisite (KB2533623).
+# Windows 8+ functions the SDK headers don't guard (or don't declare)
+KNOWN_WIN8PLUS = {"ProcessPrng", "WaitOnAddress", "WakeByAddressSingle", "WakeByAddressAll",
+                  "GetSystemTimePreciseAsFileTime"}
 KB_FUNCTIONS = {"AddDllDirectory", "RemoveDllDirectory", "SetDefaultDllDirectories"}
 
 HEADERS = """
@@ -149,6 +155,7 @@ def imports_of(path):
         pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"],
         pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_DELAY_IMPORT"]])
     out = []
+    clr = pe.OPTIONAL_HEADER.DATA_DIRECTORY[14].VirtualAddress != 0
     for kind, attr in (("load", "DIRECTORY_ENTRY_IMPORT"), ("delay", "DIRECTORY_ENTRY_DELAY_IMPORT")):
         for entry in getattr(pe, attr, []):
             dll = entry.dll.decode(errors="replace")
@@ -156,11 +163,28 @@ def imports_of(path):
                 name = imp.name.decode(errors="replace") if imp.name else f"#{imp.ordinal}"
                 out.append((kind, dll, name))
     subsystem = (pe.OPTIONAL_HEADER.MajorSubsystemVersion, pe.OPTIONAL_HEADER.MinorSubsystemVersion)
+    if clr and all(dll.lower() == "mscoree.dll" for _, dll, _ in out):
+        return None
     return out, subsystem
 
 
+def forwarders_of(path):
+    pe = pefile.PE(path, fast_load=True)
+    pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_EXPORT"]])
+    exp = getattr(pe, "DIRECTORY_ENTRY_EXPORT", None)
+    if not exp:
+        return []
+    return [s.forwarder.decode() for s in exp.symbols if s.forwarder]
+
+
 def main():
-    report_path, folders = sys.argv[1], sys.argv[2:]
+    args = sys.argv[1:]
+    report_path = args.pop(0)
+    json_path = None
+    if args and args[0] == "--json":
+        args.pop(0)
+        json_path = args.pop(0)
+    folders = args
     modules = {}
     for folder in folders:
         for root, _, files in os.walk(folder):
@@ -168,9 +192,11 @@ def main():
                 if fn.lower().endswith((".exe", ".dll")):
                     p = os.path.join(root, fn)
                     try:
-                        modules[p] = imports_of(p)
+                        info = imports_of(p)
                     except pefile.PEFormatError:
-                        pass  # managed-only reference assemblies etc. are still PE; skip junk
+                        continue
+                    if info:  # None for managed-only assemblies
+                        modules[p] = info
     local = {os.path.basename(p).lower() for p in modules}
 
     funcs = {name for imps, _ in modules.values() for _, dll, name in imps
@@ -179,7 +205,7 @@ def main():
     with tempfile.TemporaryDirectory() as wd:
         new = declared(funcs, "0x0A00", vcvars, wd)
         old = declared(new, "0x0601", vcvars, wd)
-    win8plus = (new - old) - KB_FUNCTIONS
+    win8plus = ((new - old) - KB_FUNCTIONS) | (KNOWN_WIN8PLUS & funcs)
     unknown = funcs - new
 
     lines = ["# Windows 7 import scan", ""]
@@ -189,7 +215,10 @@ def main():
         problems, review = [], []
         for kind, dll, name in imps:
             d = dll.lower()
-            if d in local:
+            if d in local or d in OPTIONAL_DLLS:
+                continue
+            if d == "bcryptprimitives.dll" and name == "ProcessPrng":
+                problems.append(f"{kind}: Win8+ `{dll}`!{name}")
                 continue
             if d not in SYSTEM_DLLS and d not in OTHER_WIN7_DLLS and not WIN7_APISET.match(d):
                 problems.append(f"{kind}: missing DLL on Win7? `{dll}`!{name}")
@@ -197,6 +226,10 @@ def main():
                 problems.append(f"{kind}: Win8+ `{dll}`!{name}")
             elif name in unknown and d != "msvcrt.dll":
                 review.append(f"{kind}: `{dll}`!{name}")
+        for fwd in forwarders_of(path):
+            target_dll, _, target = fwd.partition(".")
+            if target in win8plus or target in KNOWN_WIN8PLUS:
+                problems.append(f"load: forwards to Win8+ {fwd}")
         if subsystem > (6, 1):
             problems.append(f"load: PE subsystem version {subsystem[0]}.{subsystem[1]} (> 6.1)")
         if problems or review:
@@ -211,6 +244,10 @@ def main():
                 lines.append(f"- review (not in SDK headers): " + ", ".join(sorted(set(review))))
             lines.append("")
     lines.insert(2, f"Scanned {len(modules)} modules; {load_problems} load-time problems.\n")
+    if json_path:
+        import json
+        with open(json_path, "w") as f:
+            json.dump({"win8plus": sorted(win8plus), "unknown": sorted(unknown)}, f, indent=1)
     with open(report_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
     print("\n".join(lines))
