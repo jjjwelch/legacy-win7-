@@ -19,14 +19,13 @@ unix2dos -q "$dir/README-Windows7.txt" 2>/dev/null || sed -i "s/\r*$/\r/" "$dir/
 # HTTP/3 (msquic needs Windows 10) and source line numbers in stack traces
 rm -f "$dir/msquic.dll" "$dir/Microsoft.DiaSymReader.Native.amd64.dll"
 
-# app-local runtimes, so Windows 7 needs neither the VC++ redistributable nor the UCRT update
+# app-local VC++ runtime (ersatztv-channel.exe needs it). The UCRT is not shipped app-local:
+# the Windows SDK's current redistributable no longer targets Windows 7, so KB2999226 is required.
 vs="$("/c/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe" -latest -products '*' -property installationPath)"
 vs="$(cygpath -u "$vs")"
 crt="$(ls -d "$vs"/VC/Redist/MSVC/*/x64/Microsoft.VC*.CRT | sort -V | tail -n 1)"
 cp "$crt/vcruntime140.dll" "$crt/vcruntime140_1.dll" "$dir/"
-ucrt="$(ls -d "/c/Program Files (x86)/Windows Kits/10/Redist/"*/ucrt/DLLs/x64 | sort -V | tail -n 1)"
-cp "$ucrt"/*.dll "$dir/"
-echo "VC runtime from $crt, UCRT from $ucrt" | tee "$logs/runtimes.log"
+echo "VC runtime from $crt" | tee "$logs/runtimes.log"
 
 python "$here/check-imports.py" "$logs/win7-imports-before.md" --json "$logs/win7-analysis.json" "$dir" \
   > "$logs/check-imports-before.log" 2>&1

@@ -14,9 +14,8 @@ What is different from the normal Windows build
   ProcessPrng). Their imports were pointed at w7shim.dll, a small DLL that calls
   the real Windows function when it exists and a Windows 7 replacement when it
   does not. Keep w7shim.dll next to the other files.
-* The Visual C++ runtime and the Universal C Runtime are included in the folder
-  (vcruntime140*.dll, ucrtbase.dll, api-ms-win-crt-*.dll), so you do not need
-  to install them.
+* The Visual C++ runtime (vcruntime140.dll, vcruntime140_1.dll) is included in
+  the folder.
 * msquic.dll (HTTP/3) and Microsoft.DiaSymReader.Native.amd64.dll (line numbers
   in error stack traces) were removed; neither works on Windows 7 and the app
   does not need them.
@@ -27,7 +26,12 @@ Requirements
 2. Update KB2533623 (or KB3063858, which replaces it). Without it the app stops
    at startup with an error about hostfxr.dll. A fully updated Windows 7 already
    has it. Check with:   wmic qfe | findstr "2533623 3063858"
-3. Optional, for HTTPS connections (Plex/Jellyfin/Emby over https, artwork
+3. Update KB2999226, the Universal C Runtime ("Update for Universal C Runtime
+   in Windows"). Windows Update installs it; installing the Visual C++
+   2015-2019 redistributable (x64) also brings it. Without it Windows reports
+   that api-ms-win-crt-runtime-l1-1-0.dll is missing.
+   Check with:   wmic qfe | findstr "2999226"
+4. Optional, for HTTPS connections (Plex/Jellyfin/Emby over https, artwork
    downloads): enable TLS 1.2 by double-clicking enable-tls12.reg in this
    folder and restarting Windows. Plain http:// connections on your own network
    don't need it.
