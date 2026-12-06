@@ -59,3 +59,8 @@ Limits
   Server with w7shim.dll forced to use its Windows 7 code. It has not been run on
   a real Windows 7 machine by its builder; if something fails, the console
   output of ErsatzTV.exe and the logs folder show where.
+* If a program in this folder won't start ("unable to start correctly"),
+  w7diag.exe shows why. In Command Prompt, in this folder, run for example
+      w7diag.exe ffprobe.exe -version > w7diag.txt
+  and look at (or send) w7diag.txt: it lists the DLLs the program loaded,
+  Windows' loader messages, and where a crash happened.

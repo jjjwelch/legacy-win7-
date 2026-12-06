@@ -123,6 +123,8 @@ jobs:
           for fallback in "" 1; do
             export W7SHIM_FORCE_FALLBACK=$fallback
             echo "== W7SHIM_FORCE_FALLBACK='$fallback'" >> $t
+            ./w7diag.exe ffprobe.exe -version > ../logs/w7diag$fallback.txt 2>&1 || { echo "w7diag reported a crash" >> $t; exit 1; }
+            grep -c "^load" ../logs/w7diag$fallback.txt | sed 's/^/w7diag: modules loaded by ffprobe: /' >> $t
             ./ffmpeg.exe -hide_banner -version | head -n 1 >> $t
             ./ffprobe.exe -hide_banner -version | head -n 1 >> $t
             ./ffmpeg.exe -hide_banner -loglevel error -f lavfi -i testsrc2=duration=5:size=1280x720:rate=30 \
@@ -189,7 +191,7 @@ jobs:
           gh release view "$tag" > /dev/null 2>&1 ||
             gh release create "$tag" "${flags[@]}" --title "ErsatzTV Legacy ${VERSION} for Windows 7" \
               --notes-file scripts/win7/RELEASE-NOTES.md --target "$GITHUB_SHA"
-          gh release upload "$tag" "$RELEASE_NAME.7z" "$RELEASE_NAME.7z.sha256" logs/win7-imports.md --clobber
+          gh release upload "$tag" "$RELEASE_NAME.7z" "$RELEASE_NAME.7z.sha256" logs/win7-imports.md "$RELEASE_NAME/w7diag.exe" --clobber
 
       - name: Collect ErsatzTV logs
         if: always()

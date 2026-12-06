@@ -30,6 +30,7 @@ echo "VC runtime from $crt" | tee "$logs/runtimes.log"
 python "$here/check-imports.py" "$logs/win7-imports-before.md" --json "$logs/win7-analysis.json" "$dir" \
   > "$logs/check-imports-before.log" 2>&1
 python "$here/patch-imports.py" "$logs/win7-analysis.json" "$dir" 2>&1 | tee "$logs/patch-imports.log"
+python "$here/diag/build.py" "$dir" 2>&1 | tee "$logs/w7diag-build.log"
 WIN7_STRICT=1 python "$here/check-imports.py" "$logs/win7-imports.md" "$dir" > "$logs/check-imports.log" 2>&1 ||
   { tail -n 80 "$logs/win7-imports.md"; echo "Windows 7 import check failed" >&2; exit 1; }
 echo "Windows 7 import check passed"
