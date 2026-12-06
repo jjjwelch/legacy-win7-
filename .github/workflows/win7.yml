@@ -33,7 +33,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p logs
-          version="$(git describe --tags --always)-win7"
+          version="v$(grep -m1 -oP '^## \[\K[0-9]+\.[0-9]+\.[0-9]+' CHANGELOG.md)-win7"
           dotnet --info > logs/dotnet-info.log 2>&1
           sed -i '/Scanner/d' ErsatzTV/ErsatzTV.csproj
           dotnet restore -r "$RID" 2>&1 | tee logs/dotnet-restore.log
@@ -88,7 +88,7 @@ jobs:
         run: |
           mkdir -p logs
           tar xf dotnet-app.tar && rm dotnet-app.tar
-          echo "VERSION=$(git describe --tags --always)-win7" >> "$GITHUB_ENV"
+          echo "VERSION=v$(grep -m1 -oP '^## \[\K[0-9]+\.[0-9]+\.[0-9]+' CHANGELOG.md)" >> "$GITHUB_ENV"
           pip install pefile > logs/pip.log 2>&1
 
       - name: Download ffmpeg, launcher and next
@@ -133,7 +133,7 @@ jobs:
           cp -a out/app/. "$name/"
           cp out/ffmpeg/bin/*.exe "$name/"
           cp -a out/launcher/. "$name/"
-          cp -a out/next/. "$name/"
+          cp out/next/ersatztv-channel.exe out/next/libvpl.dll out/next/libvpl-LICENSE.txt "$name/"
           cp scripts/win7/README-Windows7.txt "$name/" 2>/dev/null || true
           7z a -t7z -mx=9 "$name.7z" "$name" > logs/7z.log
 
@@ -152,7 +152,7 @@ jobs:
           gh release view "$tag" > /dev/null 2>&1 || \
             gh release create "$tag" --prerelease --title "ErsatzTV Legacy for Windows 7 ($tag)" \
               --notes-file scripts/win7/RELEASE-NOTES.md --target "$GITHUB_SHA"
-          gh release upload "$tag" "$RELEASE_NAME.7z" logs/win7-imports.md --clobber
+          gh release upload "$tag" "$RELEASE_NAME.7z" --clobber
 
       # log tails as annotations and the full logs on a branch, so they can be read without the Actions UI
       - name: Report logs
@@ -167,15 +167,17 @@ jobs:
 
       - name: Push logs
         if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          cp -r logs /tmp/ci-logs
+          set -x
+          d="$RUNNER_TEMP/ci-logs"
+          mkdir -p "$d" && cp -r logs/. "$d/" || true
+          echo "${{ job.status }} $GITHUB_SHA $(date -u)" > "$d/STATUS"
+          cd "$d"
+          git init -q -b win7-ci-logs .
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout --orphan win7-ci-logs
-          git rm -rf -q . > /dev/null
-          rm -rf ./*
-          cp -r /tmp/ci-logs/. .
-          echo "${{ job.status }} $GITHUB_SHA $(date -u)" > STATUS
           git add -A
           git commit -q -m "ci logs for $GITHUB_SHA"
-          git push -f origin win7-ci-logs
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:win7-ci-logs 2>&1 | tail -5 || echo "::error::log push failed"
