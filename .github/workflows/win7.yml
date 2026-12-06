@@ -39,6 +39,7 @@ jobs:
 
       - name: Prepare
         run: |
+          set -x
           mkdir -p logs out
           echo "VERSION=$(git describe --tags --always)-win7" >> "$GITHUB_ENV"
           pip install pefile > logs/pip.log 2>&1
@@ -118,7 +119,17 @@ jobs:
               --notes-file scripts/win7/RELEASE-NOTES.md --target "$GITHUB_SHA"
           gh release upload "$tag" "$RELEASE_NAME.7z" logs/win7-imports.md --clobber
 
-      # build logs go to a branch, so they can be read without the Actions UI
+      # log tails as annotations and the full logs on a branch, so they can be read without the Actions UI
+      - name: Report logs
+        if: always()
+        run: |
+          mkdir -p logs
+          for f in logs/*.log logs/*.md; do
+            [ -f "$f" ] || continue
+            body="$(tail -c 4000 "$f" | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"
+            echo "::warning title=$f::$body"
+          done
+
       - name: Push logs
         if: always()
         run: |
