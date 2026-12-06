@@ -1,0 +1,12 @@
+Windows Registry Editor Version 5.00
+
+; Enables TLS 1.1 and 1.2 for programs that use Windows' own TLS (SChannel) on Windows 7.
+; Restart Windows afterwards.
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.1\Client]
+"DisabledByDefault"=dword:00000000
+"Enabled"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.2\Client]
+"DisabledByDefault"=dword:00000000
+"Enabled"=dword:00000001

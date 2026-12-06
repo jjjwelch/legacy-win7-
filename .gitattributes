@@ -8,3 +8,7 @@
 *.csproj   text eol=crlf
 *.sh       text eol=lf
 *.bat      text eol=crlf
+
+# Windows 7 build: regedit and Notepad on Windows 7 want CRLF
+scripts/win7/*.reg text eol=crlf
+scripts/win7/*.txt text eol=crlf
