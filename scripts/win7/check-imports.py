@@ -72,7 +72,6 @@ HEADERS = """
 #include <oleauto.h>
 #include <avrt.h>
 #include <powrprof.h>
-#include <pdh.h>
 #include <softpub.h>
 #include <wintrust.h>
 #include <setupapi.h>
@@ -85,8 +84,7 @@ HEADERS = """
 #include <mfidl.h>
 #include <mfreadwrite.h>
 #include <wtsapi32.h>
-#include <lm.h>
-#include <dnsapi.h>
+#include <windns.h>
 #include <processthreadsapi.h>
 #include <synchapi.h>
 #include <timezoneapi.h>
