@@ -2,7 +2,11 @@ name: Windows 7 Build
 on:
   push:
     branches:
+      - main
       - win7
+    paths-ignore:
+      - CHANGELOG.md
+      - '*.md'
     tags:
       - 'win7-v*'
   workflow_dispatch:
@@ -133,18 +137,22 @@ jobs:
               echo "$exe: $code" >> $t
               case "$code" in -1073741515|-1073741511|-1073741502|-1073741701) exit 1 ;; esac
             done
-            ETV_UI_PORT=8409 ./ErsatzTV.exe > ../logs/smoke-etv$fallback.log 2>&1 &
+            port=$((8409 + ${fallback:-0} * 10))
+            ETV_UI_PORT=$port ETV_STREAMING_PORT=$((port + 1)) ./ErsatzTV.exe > ../logs/smoke-etv$fallback.log 2>&1 &
             ok=""
             for i in $(seq 1 90); do
               sleep 2
-              code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8409/ || true)
-              if [ "$code" = "200" ] || [ "$code" = "302" ]; then ok="UI answered $code after $((i*2))s"; break; fi
+              body=$(curl -s --max-time 5 http://localhost:$port/api/version || true)
+              if [ -n "$body" ]; then ok="ErsatzTV on :$port answered /api/version with '$body' after $((i*2))s"; break; fi
             done
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 http://localhost:$port/ || true)
+            ok="$ok; / answered $code"
             taskkill //F //IM ErsatzTV.exe > /dev/null 2>&1 || true
             sleep 3
-            echo "${ok:-UI did not answer}" >> $t
-            [ -n "$ok" ] || exit 1
+            echo "${ok}" >> $t
+            case "$ok" in ErsatzTV*) ;; *) exit 1 ;; esac
           done
+          cp -r "$LOCALAPPDATA/ersatztv/logs" ../logs/etv-logs 2>/dev/null || true
           cat $t
 
       - name: Package
@@ -162,10 +170,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="${GITHUB_REF_NAME}"
-          [[ "$GITHUB_REF_TYPE" == tag ]] || tag="win7-latest"
-          gh release view "$tag" > /dev/null 2>&1 || \
-            gh release create "$tag" --prerelease --title "ErsatzTV Legacy for Windows 7 ($tag)" \
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            tag="$GITHUB_REF_NAME"
+            title="ErsatzTV Legacy ${VERSION} for Windows 7"
+          else
+            # rolling build of the newest commit on the branch
+            tag="win7-latest"
+            title="ErsatzTV Legacy for Windows 7 (latest build of ${GITHUB_REF_NAME})"
+            gh release delete "$tag" --cleanup-tag --yes > /dev/null 2>&1 || true
+          fi
+          gh release view "$tag" > /dev/null 2>&1 ||
+            gh release create "$tag" --prerelease --title "$title" \
               --notes-file scripts/win7/RELEASE-NOTES.md --target "$GITHUB_SHA"
           gh release upload "$tag" "$RELEASE_NAME.7z" "$RELEASE_NAME.7z.sha256" logs/win7-imports.md --clobber
 
